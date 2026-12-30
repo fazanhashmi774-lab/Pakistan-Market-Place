@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistan Marketplace — Buy & Sell in Pakistan</title>
+<meta name="description" content="Pakistan Marketplace by Faizan Hashmi. Buy and sell mobiles, cars, bikes, property, electronics and more across Pakistan.">
+<meta name="author" content="Faizan Hashmi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#046a38;--green2:#0a8a4c;--dark:#06281a;--gold:#f5c542;--bg:#f4f7f4;--card:#fff;--text:#14201a;--muted:#64746b;--line:#e2eae4;--red:#d92d20;--radius:18px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;white-space:nowrap}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(4,106,56,.25)}
+.logo span{color:var(--green)}
+.nav-search{flex:1;display:flex;background:#eef4ef;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.nav-search input{flex:1;border:0;background:transparent;padding:11px 16px;outline:0;min-width:0}
+.nav-search button{border:0;background:var(--green);color:#fff;padding:0 20px;font-weight:700}
+.nav-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;white-space:nowrap}
+.sell-btn{border:0;background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00;border-radius:999px;padding:11px 18px;font-weight:900;box-shadow:0 8px 20px rgba(245,197,66,.35);white-space:nowrap}
+.hero{background:radial-gradient(circle at 85% 10%,rgba(245,197,66,.35),transparent 30%),linear-gradient(135deg,#032e1c,#046a38 60%,#0a8a4c);color:#fff}
+.hero-in{max-width:1200px;margin:auto;padding:52px 16px 42px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 12px;max-width:760px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d8efe1;font-size:17px;max-width:640px;line-height:1.6}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800}
+.btn-gold{background:var(--gold);color:#231a00}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-green{background:var(--green);color:#fff}
+.btn-light{background:#eef4ef;color:var(--dark)}
+.btn-red{background:#fff1f0;color:var(--red);border:1px solid #ffd5d1}
+main{max-width:1200px;margin:auto;padding:26px 16px 60px}
+.section-title{font-size:26px;letter-spacing:-.02em;margin:8px 0 16px}
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:28px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;font-weight:700;font-size:13px;transition:.15s}
+.cat:hover,.cat.active{border-color:var(--green);transform:translateY(-2px);box-shadow:0 10px 24px rgba(6,40,26,.08)}
+.cat .ic{font-size:28px;display:block;margin-bottom:7px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr .8fr 1fr;gap:10px;margin-bottom:20px}
+.filters label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:6px}
+.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:0}
+.filters input:focus,.filters select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,138,76,.15)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar h2{font-size:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800}
+.tab.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.15s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(6,40,26,.12)}
+.card-img{height:175px;background:linear-gradient(135deg,#dff3e6,#f7ecd0);display:grid;place-items:center;font-size:54px;position:relative;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.sold-badge{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px}
+.fav{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:19px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.fav.on{color:#e11d48}
+.card-body{padding:14px}
+.price{font-size:21px;font-weight:900;color:var(--dark)}
+.card-title{font-weight:700;margin:5px 0 8px;line-height:1.35;min-height:42px}
+.meta{color:var(--muted);font-size:13px;line-height:1.55}
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.card-actions button{flex:1;border-radius:10px;padding:9px 6px;font-weight:800;border:1px solid var(--line);background:#f7faf7}
+.empty{background:var(--card);border:2px dashed #cfe0d4;border-radius:24px;text-align:center;padding:54px 20px}
+.empty .big{font-size:58px}
+.empty h3{font-size:26px;margin:12px 0 8px}
+.empty p{color:var(--muted);max-width:520px;margin:0 auto 20px;line-height:1.6}
+.owner{margin-top:44px;background:radial-gradient(circle at 90% 0,rgba(245,197,66,.28),transparent 34%),linear-gradient(135deg,#032e1c,#06281a);color:#fff;border-radius:28px;padding:38px;display:flex;gap:26px;align-items:center}
+.monogram{width:104px;height:104px;flex:0 0 104px;border-radius:28px;background:linear-gradient(135deg,#19c37d,#0a8a4c);border:3px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:40px;font-weight:800;color:#032e1c}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.owner h2{font-family:"Playfair Display",serif;font-size:clamp(38px,6vw,58px);line-height:1.05;margin:8px 0}
+.owner h2 em{color:var(--gold)}
+.owner p{color:#d8efe1;line-height:1.7;max-width:760px}
+footer{background:#041f13;color:#cfe7d8;padding:34px 16px;text-align:center}
+footer strong{color:#fff}
+.modal-bg{position:fixed;inset:0;background:rgba(3,25,16,.62);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-bg.open{display:flex}
+.modal{background:#fff;width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.modal-head h2{font-size:26px}
+.close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{font-size:13px;font-weight:800;display:block;margin-bottom:6px}
+.field.full{grid-column:1/-1}
+.field textarea{min-height:110px;resize:vertical}
+.photo-preview{margin-top:10px;border-radius:14px;overflow:hidden;display:none}
+.photo-preview img{width:100%;max-height:260px;object-fit:cover;display:block}
+.detail-img{height:340px;border-radius:20px;background:linear-gradient(135deg,#dff3e6,#f7ecd0);display:grid;place-items:center;font-size:80px;overflow:hidden}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+.detail-price{font-size:34px;font-weight:900;margin:18px 0 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:#eef7f0;border:1px solid #d7eadc;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700}
+.desc{line-height:1.75;color:#33443a;white-space:pre-wrap}
+.seller-box{margin-top:18px;background:#f6faf6;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chat-box{height:46vh;overflow:auto;background:#e9f2ec;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:11px 14px;border-radius:18px;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.msg.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
+.msg.seller{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.msg.offer{background:#fff7d6;color:#5c4300;border:1px solid #f0d67c;align-self:center;text-align:center;font-weight:800}
+.msg small{display:block;opacity:.65;font-size:11px;margin-top:5px}
+.chat-empty{text-align:center;color:var(--muted);margin:auto;line-height:1.6}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 16px;outline:0;min-width:0}
+.offer-row{display:flex;gap:8px;margin-top:10px}
+.offer-row input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;outline:0;min-width:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--dark);color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:200;transition:.25s;box-shadow:0 16px 36px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.nav-search{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(4,1fr);gap:8px}.cat{font-size:11px;padding:12px 4px}.cat .ic{font-size:23px}.form-grid{grid-template-columns:1fr}.owner{padding:26px;flex-direction:column;align-items:flex-start}.logo{font-size:17px}.nav-btn{display:none}.hero-in{padding:38px 16px 32px}.detail-img{height:250px}.modal{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#" onclick="goHome(event)"><span class="logo-mark">🇵🇰</span>Pakistan <span>Marketplace</span></a>
+    <div class="nav-search"><input id="topSearch" placeholder="Search mobiles, cars, bikes, property..." onkeydown="if(event.key==='Enter')applySearch()"><button onclick="applySearch()">Search</button></div>
+    <button class="nav-btn" onclick="setView('favorites')">♥ Favorites</button>
+    <button class="nav-btn" onclick="setView('mine')">My Ads</button>
+    <button class="sell-btn" onclick="openPost()">+ Sell</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="badge">🇵🇰 Made for the people of Pakistan</span>
+    <h1>Buy &amp; sell anything, <em>anywhere in Pakistan.</em></h1>
+    <p>Mobiles, cars, bikes, property, electronics, furniture and more. Post your ad free, chat with buyers and sellers safely inside the website.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="openPost()">+ Post a Free Ad</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">Browse Ads</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <h2 class="section-title">Browse by Category</h2>
+  <div class="cats" id="cats"></div>
+
+  <div id="browse">
+    <div class="filters">
+      <div><label>Search</label><input id="fSearch" placeholder="What are you looking for?" oninput="render()"></div>
+      <div><label>Category</label><select id="fCat" onchange="render()"></select></div>
+      <div><label>City</label><select id="fCity" onchange="render()"></select></div>
+      <div><label>Min Price (Rs)</label><input id="fMin" type="number" min="0" placeholder="0" oninput="render()"></div>
+      <div><label>Max Price (Rs)</label><input id="fMax" type="number" min="0" placeholder="Any" oninput="render()"></div>
+      <div><label>Sort By</label><select id="fSort" onchange="render()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    </div>
+
+    <div class="toolbar">
+      <h2 id="listTitle">Fresh Ads</h2>
+      <div class="tabs">
+        <button class="tab active" data-view="all" onclick="setView('all')">All Ads</button>
+        <button class="tab" data-view="favorites" onclick="setView('favorites')">♥ Favorites</button>
+        <button class="tab" data-view="mine" onclick="setView('mine')">My Ads</button>
+      </div>
+    </div>
+    <div id="adsArea"></div>
+  </div>
+
+  <section class="owner">
+    <div class="monogram">FH</div>
+    <div>
+      <div class="eyebrow">Founder &amp; Owner</div>
+      <h2>Faizan <em>Hashmi</em></h2>
+      <p>This marketplace belongs solely to <strong>Faizan Hashmi</strong> and is run by him — built for the people of Pakistan so anyone can buy and sell from their mobile, safely and easily. Your ads and chats here are yours.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Pakistan Marketplace</strong> — Buy &amp; sell across Pakistan</p>
+  <p style="margin-top:8px">© 2026 Pakistan Marketplace — Made in Pakistan 🇵🇰 · Owner: <strong>Faizan Hashmi</strong></p>
+</footer>
+
+<!-- Post / Edit Ad -->
+<div class="modal-bg" id="postModal">
+  <div class="modal">
+    <div class="modal-head"><h2 id="postTitle">Post Your Ad</h2><button class="close" onclick="closeModal('postModal')">×</button></div>
+    <form id="postForm" onsubmit="saveAd(event)">
+      <input type="hidden" id="adId">
+      <div class="form-grid">
+        <div class="field full"><label>Ad Title *</label><input id="adTitle" required maxlength="90" placeholder="e.g. Samsung Galaxy A54 — 8GB RAM, box packed"></div>
+        <div class="field"><label>Price (Rs) *</label><input id="adPrice" required type="number" min="1" placeholder="e.g. 65000"></div>
+        <div class="field"><label>Your Name *</label><input id="adSeller" required maxlength="50" placeholder="Your name"></div>
+        <div class="field"><label>Category *</label><select id="adCat" required></select></div>
+        <div class="field"><label>City *</label><select id="adCity" required></select></div>
+        <div class="field"><label>Condition *</label><select id="adCond"><option>Used</option><option>New</option><option>Like New</option><option>For Parts</option></select></div>
+        <div class="field"><label>Photo</label><input id="adPhoto" type="file" accept="image/*" onchange="previewPhoto(event)"></div>
+        <div class="field full"><div class="photo-preview" id="photoPreview"><img id="photoImg" alt="Ad photo preview"></div></div>
+        <div class="field full"><label>Description *</label><textarea id="adDesc" required maxlength="2000" placeholder="Write full details: condition, warranty, reason for selling, delivery options..."></textarea></div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-green" type="submit" style="flex:1">Publish Ad</button>
+        <button class="btn btn-light" type="button" onclick="closeModal('postModal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Ad Detail -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal">
+    <div class="modal-head"><h2>Ad Details</h2><button class="close" onclick="closeModal('detailModal')">×</button></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Chat -->
+<div class="modal-bg" id="chatModal">
+  <div class="modal">
+    <div class="modal-head"><h2 id="chatTitle">Chat with Seller</h2><button class="close" onclick="closeModal('chatModal')">×</button></div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="offer-row">
+      <input id="offerAmount" type="number" min="1" placeholder="Your offer in Rs, e.g. 50000">
+      <button class="btn btn-gold" onclick="sendOffer()">Make Offer</button>
+    </div>
+    <div class="chat-input">
+      <input id="chatText" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="btn btn-green" onclick="sendMessage()">Send</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6">Stay safe: chat inside Pakistan Marketplace, meet in a public place, and check the item before paying.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES=[
+ {name:'Mobiles',icon:'📱'},{name:'Cars',icon:'🚗'},{name:'Bikes',icon:'🏍️'},{name:'Property',icon:'🏠'},
+ {name:'Electronics',icon:'📺'},{name:'Furniture',icon:'🛋️'},{name:'Fashion',icon:'👕'},{name:'Jobs & Services',icon:'💼'},
+ {name:'Animals',icon:'🐐'},{name:'Books & Sports',icon:'⚽'},{name:'Kids',icon:'🧸'},{name:'Other',icon:'📦'}
+];
+const CITIES=['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Sialkot','Gujranwala','Hyderabad','Bahawalpur','Sargodha','Abbottabad','Mardan','Sukkur','Larkana','Sheikhupura','Rahim Yar Khan','Jhang','Dera Ghazi Khan','Gujrat','Sahiwal','Wah Cantonment','Kasur','Okara','Chiniot','Kamoke','Hafizabad','Sadiqabad','Mirpur Khas','Burewala','Kohat','Khanewal','Dera Ismail Khan','Turbat','Muzaffargarh','Gilgit','Skardu','Muzaffarabad','Mirpur','Other'];
+let view='all', activeCat='All', currentPhoto='', chatAdId=null;
+
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
+const catIcon=name=>(CATEGORIES.find(c=>c.name===name)||{icon:'📦'}).icon;
+const timeAgo=ts=>{const s=(Date.now()-ts)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hours ago';return Math.floor(s/86400)+' days ago'};
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function getAds(){return load('pm_ads',[])}
+function setAds(a){save('pm_ads',a)}
+function getFavs(){return load('pm_favs',[])}
+function closeModal(id){$(id).classList.remove('open')}
+function openModal(id){$(id).classList.add('open')}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+
+function init(){
+  $('cats').innerHTML=CATEGORIES.map(c=>`<button class="cat" data-cat="${esc(c.name)}" onclick="pickCat('${esc(c.name)}')"><span class="ic">${c.icon}</span>${esc(c.name)}</button>`).join('');
+  $('fCat').innerHTML='<option value="All">All Categories</option>'+CATEGORIES.map(c=>`<option>${esc(c.name)}</option>`).join('');
+  $('adCat').innerHTML=CATEGORIES.map(c=>`<option>${esc(c.name)}</option>`).join('');
+  $('fCity').innerHTML='<option value="All">All Cities</option>'+CITIES.map(c=>`<option>${esc(c)}</option>`).join('');
+  $('adCity').innerHTML=CITIES.map(c=>`<option>${esc(c)}</option>`).join('');
+  render();
+}
+function goHome(e){e.preventDefault();setView('all');window.scrollTo({top:0,behavior:'smooth'})}
+function applySearch(){$('fSearch').value=$('topSearch').value;render();$('browse').scrollIntoView({behavior:'smooth'})}
+function pickCat(name){activeCat=(activeCat===name?'All':name);$('fCat').value=activeCat;render();$('browse').scrollIntoView({behavior:'smooth'})}
+function setView(v){view=v;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));render();$('browse').scrollIntoView({behavior:'smooth'})}
+
+function filteredAds(){
+  let ads=getAds();
+  const q=$('fSearch').value.trim().toLowerCase(), cat=$('fCat').value, city=$('fCity').value;
+  const min=Number($('fMin').value||0), max=Number($('fMax').value||0), favs=getFavs();
+  if(view==='favorites')ads=ads.filter(a=>favs.includes(a.id));
+  if(view==='mine')ads=ads.filter(a=>a.mine);
+  if(cat!=='All')ads=ads.filter(a=>a.category===cat);
+  if(city!=='All')ads=ads.filter(a=>a.city===city);
+  if(min)ads=ads.filter(a=>a.price>=min);
+  if(max)ads=ads.filter(a=>a.price<=max);
+  if(q)ads=ads.filter(a=>(a.title+' '+a.description+' '+a.category+' '+a.city).toLowerCase().includes(q));
+  const sort=$('fSort').value;
+  ads.sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:b.created-a.created);
+  return ads;
+}
+
+function render(){
+  document.querySelectorAll('.cat').forEach(el=>el.classList.toggle('active',el.dataset.cat===$('fCat').value));
+  $('listTitle').textContent=view==='favorites'?'♥ My Favorites':view==='mine'?'My Ads':'Fresh Ads';
+  const ads=filteredAds(), favs=getFavs(), area=$('adsArea');
+  if(!ads.length){
+    const isAll=view==='all'&&!getAds().length;
+    area.innerHTML=`<div class="empty"><div class="big">🛒</div>
+      <h3>${isAll?'No ads yet — be the first seller!':'Nothing found here'}</h3>
+      <p>${isAll?'Pakistan Marketplace is brand new and waiting for its first ad. Post your mobile, bike, car or anything you want to sell — it is completely free.':'Try changing your search or filters, or post your own ad.'}</p>
+      <button class="btn btn-green" onclick="openPost()">+ Post a Free Ad</button></div>`;
+    return;
+  }
+  area.innerHTML='<div class="grid">'+ads.map(a=>`
+    <article class="card">
+      <div class="card-img" onclick="openDetail('${a.id}')" style="cursor:pointer">
+        ${a.photo?`<img src="${a.photo}" alt="${esc(a.title)}">`:catIcon(a.category)}
+        ${a.sold?'<span class="sold-badge">SOLD</span>':''}
+      </div>
+      <button class="fav ${favs.includes(a.id)?'on':''}" onclick="toggleFav('${a.id}')" title="Favorite">${favs.includes(a.id)?'♥':'♡'}</button>
+      <div class="card-body">
+        <div class="price">${money(a.price)}</div>
+        <div class="card-title">${esc(a.title)}</div>
+        <div class="meta">📍 ${esc(a.city)} · ${esc(a.condition)}<br>${esc(a.category)} · ${timeAgo(a.created)}</div>
+        <div class="card-actions">
+          <button onclick="openDetail('${a.id}')">View</button>
+          <button onclick="openChat('${a.id}')">💬 Chat</button>
+        </div>
+      </div>
+    </article>`).join('')+'</div>';
+}
+
+function toggleFav(id){
+  let favs=getFavs();
+  if(favs.includes(id)){favs=favs.filter(f=>f!==id);toast('Removed from favorites')}
+  else{favs.push(id);toast('Added to favorites ♥')}
+  save('pm_favs',favs);render();
+}
+
+function openPost(){
+  $('postForm').reset();$('adId').value='';currentPhoto='';
+  $('photoPreview').style.display='none';$('postTitle').textContent='Post Your Ad';
+  const savedName=localStorage.getItem('pm_seller_name');if(savedName)$('adSeller').value=savedName;
+  openModal('postModal');
+}
+function previewPhoto(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{currentPhoto=reader.result;$('photoImg').src=currentPhoto;$('photoPreview').style.display='block'};
+  reader.readAsDataURL(file);
+}
+function saveAd(e){
+  e.preventDefault();
+  const id=$('adId').value||('ad_'+Date.now());
+  const ads=getAds(), existing=ads.find(a=>a.id===id);
+  const ad={
+    id,title:$('adTitle').value.trim(),price:Number($('adPrice').value),
+    seller:$('adSeller').value.trim(),category:$('adCat').value,city:$('adCity').value,
+    condition:$('adCond').value,description:$('adDesc').value.trim(),
+    photo:currentPhoto||(existing?existing.photo:''),
+    sold:existing?existing.sold:false,mine:true,
+    created:existing?existing.created:Date.now()
+  };
+  localStorage.setItem('pm_seller_name',ad.seller);
+  if(existing){Object.assign(existing,ad);toast('Ad updated successfully ✓')}
+  else{ads.unshift(ad);toast('Your ad is live! 🎉')}
+  setAds(ads);closeModal('postModal');setView(existing?'mine':'all');
+}
+function editAd(id){
+  const a=getAds().find(x=>x.id===id);if(!a)return;
+  closeModal('detailModal');
+  $('adId').value=a.id;$('adTitle').value=a.title;$('adPrice').value=a.price;
+  $('adSeller').value=a.seller;$('adCat').value=a.category;$('adCity').value=a.city;
+  $('adCond').value=a.condition;$('adDesc').value=a.description;currentPhoto=a.photo||'';
+  if(a.photo){$('photoImg').src=a.photo;$('photoPreview').style.display='block'}else $('photoPreview').style.display='none';
+  $('postTitle').textContent='Edit Your Ad';openModal('postModal');
+}
+function deleteAd(id){
+  if(!confirm('Delete this ad permanently?'))return;
+  setAds(getAds().filter(a=>a.id!==id));
+  save('pm_favs',getFavs().filter(f=>f!==id));
+  closeModal('detailModal');render();toast('Ad deleted');
+}
+function toggleSold(id){
+  const ads=getAds(),a=ads.find(x=>x.id===id);if(!a)return;
+  a.sold=!a.sold;setAds(ads);render();openDetail(id);
+  toast(a.sold?'Marked as sold ✓':'Marked as active again');
+}
+function reportAd(id){
+  const reason=prompt('Why are you reporting this ad?');if(!reason)return;
+  const reports=load('pm_reports',[]);reports.push({adId:id,reason,at:Date.now()});save('pm_reports',reports);
+  toast('Thank you. Your report has been saved.');
+}
+
+function openDetail(id){
+  const a=getAds().find(x=>x.id===id);if(!a)return;
+  const favs=getFavs();
+  $('detailBody').innerHTML=`
+    <div class="detail-img">${a.photo?`<img src="${a.photo}" alt="${esc(a.title)}">`:catIcon(a.category)}</div>
+    <div class="detail-price">${money(a.price)} ${a.sold?'<span class="sold-badge" style="position:static">SOLD</span>':''}</div>
+    <h3 style="font-size:22px;line-height:1.35">${esc(a.title)}</h3>
+    <div class="chips">
+      <span class="chip">📍 ${esc(a.city)}</span><span class="chip">${catIcon(a.category)} ${esc(a.category)}</span>
+      <span class="chip">Condition: ${esc(a.condition)}</span><span class="chip">Posted ${timeAgo(a.created)}</span>
+    </div>
+    <p class="desc">${esc(a.description)}</p>
+    <div class="seller-box">
+      <div><strong>${esc(a.seller)}</strong><div style="color:var(--muted);font-size:13px">Seller on Pakistan Marketplace</div></div>
+      <button class="btn btn-green" onclick="openChat('${a.id}')">💬 Chat with Seller</button>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-light" onclick="toggleFav('${a.id}');openDetail('${a.id}')">${favs.includes(a.id)?'♥ Favorited':'♡ Add to Favorites'}</button>
+      <button class="btn btn-light" onclick="shareAd('${a.id}')">Share Ad</button>
+      <button class="btn btn-red" onclick="reportAd('${a.id}')">Report Ad</button>
+    </div>
+    ${a.mine?`<div class="action-row">
+      <button class="btn btn-gold" onclick="editAd('${a.id}')">✏️ Edit Ad</button>
+      <button class="btn btn-light" onclick="toggleSold('${a.id}')">${a.sold?'Mark Active':'Mark as Sold'}</button>
+      <button class="btn btn-red" onclick="deleteAd('${a.id}')">Delete Ad</button>
+    </div>`:''}`;
+  openModal('detailModal');
+}
+function shareAd(id){
+  const a=getAds().find(x=>x.id===id);if(!a)return;
+  const text=`${a.title} — ${money(a.price)} in ${a.city} on Pakistan Marketplace`;
+  if(navigator.share){navigator.share({title:a.title,text,url:location.href}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+location.href);toast('Ad link copied ✓')}
+}
+
+/* In-website chat */
+function getChats(){return load('pm_chats',{})}
+function openChat(id){
+  const a=getAds().find(x=>x.id===id);if(!a)return;
+  chatAdId=id;closeModal('detailModal');
+  $('chatTitle').textContent='Chat with '+a.seller;
+  renderChat();openModal('chatModal');
+  setTimeout(()=>$('chatText').focus(),150);
+}
+function renderChat(){
+  const a=getAds().find(x=>x.id===chatAdId);
+  const msgs=(getChats()[chatAdId]||[]);
+  $('chatBox').innerHTML=(a?`<div class="msg offer" style="align-self:stretch">${esc(a.title)}<br>${money(a.price)} · ${esc(a.city)}</div>`:'')+
+    (msgs.length?msgs.map(m=>m.type==='offer'
+      ?`<div class="msg offer">💰 Offer: ${money(m.amount)}<small>${new Date(m.at).toLocaleString()}</small></div>`
+      :`<div class="msg ${m.from}">${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')
+    :'<div class="chat-empty">👋 Assalamualaikum!<br>Say hello to the seller and ask anything about this item.</div>');
+  $('chatBox').scrollTop=$('chatBox').scrollHeight;
+}
+function pushMessage(msg){
+  const chats=getChats();chats[chatAdId]=chats[chatAdId]||[];
+  chats[chatAdId].push(msg);save('pm_chats',chats);renderChat();
+}
+function sendMessage(){
+  const text=$('chatText').value.trim();if(!text)return;
+  $('chatText').value='';pushMessage({from:'me',text,at:Date.now()});
+}
+function sendOffer(){
+  const amount=Number($('offerAmount').value);
+  if(!amount||amount<1){toast('Please enter your offer amount');return}
+  $('offerAmount').value='';pushMessage({from:'me',type:'offer',amount,at:Date.now()});
+  toast('Offer sent to seller 💰');
+}
+init();
+</script>
+</body>
+</html>
