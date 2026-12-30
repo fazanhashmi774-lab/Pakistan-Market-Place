@@ -1,1 +1,43 @@
-{"background_color":"#ffffff","description":"Buy and sell mobiles, cars, bikes, property, electronics and more across Pakistan. Owner: Faizan Hashmi.","display":"standalone","icons":[{"purpose":"any maskable","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"name":"Pakistan Marketplace","orientation":"portrait","scope":".","short_name":"PakMarket","start_url":".","theme_color":"#06281d"}
+{
+  "background_color": "#ffffff",
+  "description": "Buy and sell mobiles, cars, bikes, property, electronics and more across Pakistan. Owner: Faizan Hashmi.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "name": "Pakistan Marketplace",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "PakMarket",
+  "start_url": ".",
+  "theme_color": "#06281d"
+}
