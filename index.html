@@ -6,6 +6,14 @@
 <title>Pakistan Marketplace — Buy & Sell in Pakistan</title>
 <meta name="description" content="Pakistan Marketplace by Faizan Hashmi. Buy and sell mobiles, cars, bikes, property, electronics and more across Pakistan.">
 <meta name="author" content="Faizan Hashmi">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06281d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PakMarket">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
@@ -14,439 +22,588 @@
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;white-space:nowrap}
-.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(4,106,56,.25)}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;display:grid;place-items:center;font-size:17px;font-family:Georgia,serif;box-shadow:0 8px 20px rgba(4,106,56,.25)}
 .logo span{color:var(--green)}
-.nav-search{flex:1;display:flex;background:#eef4ef;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.nav-search{flex:1;display:flex;background:#eef4ef;border:1px solid var(--line);border-radius:999px;overflow:hidden;min-width:160px}
 .nav-search input{flex:1;border:0;background:transparent;padding:11px 16px;outline:0;min-width:0}
 .nav-search button{border:0;background:var(--green);color:#fff;padding:0 20px;font-weight:700}
 .nav-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;white-space:nowrap}
-.sell-btn{border:0;background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00;border-radius:999px;padding:11px 18px;font-weight:900;box-shadow:0 8px 20px rgba(245,197,66,.35);white-space:nowrap}
+.sell-btn{border:0;background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00;border-radius:999px;padding:11px 18px;font-weight:900;white-space:nowrap}
+.user-chip{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
 .hero{background:radial-gradient(circle at 85% 10%,rgba(245,197,66,.35),transparent 30%),linear-gradient(135deg,#032e1c,#046a38 60%,#0a8a4c);color:#fff}
-.hero-in{max-width:1200px;margin:auto;padding:52px 16px 42px}
-.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 12px;max-width:760px}
+.hero-in{max-width:1200px;margin:auto;padding:48px 16px 40px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;margin:16px 0 12px;font-weight:900}
 .hero h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#d8efe1;font-size:17px;max-width:640px;line-height:1.6}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800}
-.btn-gold{background:var(--gold);color:#231a00}
-.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.btn-green{background:var(--green);color:#fff}
-.btn-light{background:#eef4ef;color:var(--dark)}
-.btn-red{background:#fff1f0;color:var(--red);border:1px solid #ffd5d1}
-main{max-width:1200px;margin:auto;padding:26px 16px 60px}
-.section-title{font-size:26px;letter-spacing:-.02em;margin:8px 0 16px}
-.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:28px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;font-weight:700;font-size:13px;transition:.15s}
-.cat:hover,.cat.active{border-color:var(--green);transform:translateY(-2px);box-shadow:0 10px 24px rgba(6,40,26,.08)}
-.cat .ic{font-size:28px;display:block;margin-bottom:7px}
-.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr .8fr 1fr;gap:10px;margin-bottom:20px}
-.filters label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:6px}
-.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:0}
-.filters input:focus,.filters select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,138,76,.15)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.toolbar h2{font-size:24px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800}
-.tab.active{background:var(--dark);color:#fff;border-color:var(--dark)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.15s;position:relative}
-.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(6,40,26,.12)}
-.card-img{height:175px;background:linear-gradient(135deg,#dff3e6,#f7ecd0);display:grid;place-items:center;font-size:54px;position:relative;overflow:hidden}
+.hero p{max-width:640px;color:#dff2e5;font-size:17px;line-height:1.55}
+.hero-btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:800}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+main{max-width:1200px;margin:auto;padding:24px 16px 60px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;white-space:nowrap}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.filters select,.filters input{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800}
+.tab.active{background:var(--dark);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(6,40,26,.05)}
+.card-img{height:170px;background:linear-gradient(135deg,#dcefe2,#f7ecd0);display:grid;place-items:center;font-size:52px;position:relative}
 .card-img img{width:100%;height:100%;object-fit:cover}
-.sold-badge{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px}
-.fav{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:19px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
-.fav.on{color:#e11d48}
+.sold-tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.fav{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.92);width:36px;height:36px;border-radius:50%;font-size:17px}
 .card-body{padding:14px}
-.price{font-size:21px;font-weight:900;color:var(--dark)}
-.card-title{font-weight:700;margin:5px 0 8px;line-height:1.35;min-height:42px}
-.meta{color:var(--muted);font-size:13px;line-height:1.55}
-.card-actions{display:flex;gap:8px;margin-top:12px}
-.card-actions button{flex:1;border-radius:10px;padding:9px 6px;font-weight:800;border:1px solid var(--line);background:#f7faf7}
-.empty{background:var(--card);border:2px dashed #cfe0d4;border-radius:24px;text-align:center;padding:54px 20px}
-.empty .big{font-size:58px}
-.empty h3{font-size:26px;margin:12px 0 8px}
-.empty p{color:var(--muted);max-width:520px;margin:0 auto 20px;line-height:1.6}
-.owner{margin-top:44px;background:radial-gradient(circle at 90% 0,rgba(245,197,66,.28),transparent 34%),linear-gradient(135deg,#032e1c,#06281a);color:#fff;border-radius:28px;padding:38px;display:flex;gap:26px;align-items:center}
-.monogram{width:104px;height:104px;flex:0 0 104px;border-radius:28px;background:linear-gradient(135deg,#19c37d,#0a8a4c);border:3px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:40px;font-weight:800;color:#032e1c}
-.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
-.owner h2{font-family:"Playfair Display",serif;font-size:clamp(38px,6vw,58px);line-height:1.05;margin:8px 0}
+.price{font-size:20px;font-weight:900;color:var(--green)}
+.card h3{font-size:16px;margin:4px 0 6px;line-height:1.3}
+.meta{color:var(--muted);font-size:13px;line-height:1.5}
+.card-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.small-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 8px;font-weight:700;font-size:13px;white-space:nowrap}
+.small-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.small-btn.danger{color:var(--red)}
+.empty{text-align:center;padding:64px 20px;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty .big{font-size:56px;margin-bottom:12px}
+.owner{margin-top:56px;background:linear-gradient(135deg,#032e1c,#046a38);color:#fff;border-radius:26px;padding:40px 28px;text-align:center}
+.monogram{width:84px;height:84px;margin:0 auto 16px;border-radius:24px;background:linear-gradient(135deg,#10c46a,#046a38);border:3px solid var(--gold);display:grid;place-items:center;font-family:Georgia,serif;font-size:34px;font-weight:700}
+.owner .role{letter-spacing:3px;font-size:12px;font-weight:800;color:var(--gold)}
+.owner h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,6vw,52px);margin:8px 0}
 .owner h2 em{color:var(--gold)}
-.owner p{color:#d8efe1;line-height:1.7;max-width:760px}
-footer{background:#041f13;color:#cfe7d8;padding:34px 16px;text-align:center}
-footer strong{color:#fff}
-.modal-bg{position:fixed;inset:0;background:rgba(3,25,16,.62);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0}
+.owner p{max-width:620px;margin:auto;color:#dff2e5;line-height:1.6}
+footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(3,25,16,.6);z-index:100;display:none;align-items:flex-end;justify-content:center}
 .modal-bg.open{display:flex}
-.modal{background:#fff;width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.modal-head h2{font-size:26px}
-.close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field label{font-size:13px;font-weight:800;display:block;margin-bottom:6px}
-.field.full{grid-column:1/-1}
-.field textarea{min-height:110px;resize:vertical}
-.photo-preview{margin-top:10px;border-radius:14px;overflow:hidden;display:none}
-.photo-preview img{width:100%;max-height:260px;object-fit:cover;display:block}
-.detail-img{height:340px;border-radius:20px;background:linear-gradient(135deg,#dff3e6,#f7ecd0);display:grid;place-items:center;font-size:80px;overflow:hidden}
-.detail-img img{width:100%;height:100%;object-fit:cover}
-.detail-price{font-size:34px;font-weight:900;margin:18px 0 4px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.chip{background:#eef7f0;border:1px solid #d7eadc;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700}
-.desc{line-height:1.75;color:#33443a;white-space:pre-wrap}
-.seller-box{margin-top:18px;background:#f6faf6;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.chat-box{height:46vh;overflow:auto;background:#e9f2ec;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:78%;padding:11px 14px;border-radius:18px;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,.06)}
-.msg.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
-.msg.seller{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
-.msg.offer{background:#fff7d6;color:#5c4300;border:1px solid #f0d67c;align-self:center;text-align:center;font-weight:800}
-.msg small{display:block;opacity:.65;font-size:11px;margin-top:5px}
-.chat-empty{text-align:center;color:var(--muted);margin:auto;line-height:1.6}
-.chat-input{display:flex;gap:8px;margin-top:12px}
-.chat-input input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 16px;outline:0;min-width:0}
-.offer-row{display:flex;gap:8px;margin-top:10px}
-.offer-row input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;outline:0;min-width:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--dark);color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:200;transition:.25s;box-shadow:0 16px 36px rgba(0,0,0,.25);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-@media(max-width:900px){.cats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.nav-search{display:none}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(4,1fr);gap:8px}.cat{font-size:11px;padding:12px 4px}.cat .ic{font-size:23px}.form-grid{grid-template-columns:1fr}.owner{padding:26px;flex-direction:column;align-items:flex-start}.logo{font-size:17px}.nav-btn{display:none}.hero-in{padding:38px 16px 32px}.detail-img{height:250px}.modal{padding:18px}}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:24px}
+@media(min-width:640px){.modal-bg{align-items:center}.modal{border-radius:24px}}
+.modal h2{font-size:22px;margin-bottom:6px}
+.modal .sub{color:var(--muted);font-size:14px;margin-bottom:16px;line-height:1.5}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfdfb}
+.field textarea{min-height:90px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-full{width:100%;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px;font-weight:900;font-size:16px;margin-top:6px}
+.btn-full:disabled{opacity:.6}
+.link-btn{background:none;border:0;color:var(--green);font-weight:800;padding:10px}
+.error{background:#fdecea;color:var(--red);padding:11px 14px;border-radius:12px;font-size:14px;margin-bottom:12px;display:none}
+.close-x{float:right;border:0;background:#eef4ef;width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:800}
+.detail-img{width:100%;height:260px;object-fit:cover;border-radius:16px;background:#e8f2ea;display:grid;place-items:center;font-size:72px;margin-bottom:14px}
+.chat-list-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff}
+.chat-box{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:6px 2px;margin-bottom:12px}
+.msg{max-width:80%;padding:10px 14px;border-radius:16px;line-height:1.45;font-size:14px;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:#eef4ef;border-bottom-left-radius:4px}
+.msg.offer{background:#fff7dd;border:1px solid var(--gold);align-self:center;text-align:center;font-weight:700}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1;padding:12px;border:1px solid var(--line);border-radius:999px;min-width:0}
+.chat-input-row button{border:0;background:var(--green);color:#fff;border-radius:999px;padding:0 20px;font-weight:800}
+.quick-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;z-index:200;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.install-bar{display:none;background:var(--dark);color:#fff;padding:12px 16px;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;font-weight:700}
+.install-bar button{border:0;background:var(--gold);border-radius:999px;padding:9px 18px;font-weight:900}
 </style>
 </head>
 <body>
+<div class="install-bar" id="installBar"><span>Install Pakistan Marketplace as an app on your phone</span><button id="installBtn">Install App</button></div>
 <header>
   <div class="nav">
-    <a class="logo" href="#" onclick="goHome(event)"><span class="logo-mark">🇵🇰</span>Pakistan <span>Marketplace</span></a>
-    <div class="nav-search"><input id="topSearch" placeholder="Search mobiles, cars, bikes, property..." onkeydown="if(event.key==='Enter')applySearch()"><button onclick="applySearch()">Search</button></div>
-    <button class="nav-btn" onclick="setView('favorites')">♥ Favorites</button>
-    <button class="nav-btn" onclick="setView('mine')">My Ads</button>
-    <button class="sell-btn" onclick="openPost()">+ Sell</button>
+    <div class="logo"><div class="logo-mark">PM</div><div>Pakistan <span>Marketplace</span></div></div>
+    <div class="nav-search"><input id="searchInput" placeholder="Search mobiles, cars, bikes..."><button id="searchBtn">Search</button></div>
+    <button class="nav-btn" id="chatsBtn" style="display:none">💬 Chats</button>
+    <span id="authArea"></span>
+    <button class="sell-btn" id="sellBtn">+ Sell</button>
   </div>
 </header>
-
 <section class="hero">
   <div class="hero-in">
     <span class="badge">🇵🇰 Made for the people of Pakistan</span>
-    <h1>Buy &amp; sell anything, <em>anywhere in Pakistan.</em></h1>
-    <p>Mobiles, cars, bikes, property, electronics, furniture and more. Post your ad free, chat with buyers and sellers safely inside the website.</p>
-    <div class="hero-actions">
-      <button class="btn btn-gold" onclick="openPost()">+ Post a Free Ad</button>
-      <button class="btn btn-ghost" onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">Browse Ads</button>
+    <h1>Buy &amp; Sell anything,<br><em>anywhere in Pakistan.</em></h1>
+    <p>Post a free ad, chat with buyers and sellers inside the website, and make a deal with confidence. Real people, real ads — no demo listings.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="openSell()">Post a Free Ad</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('adsSection').scrollIntoView({behavior:'smooth'})">Browse Ads</button>
     </div>
   </div>
 </section>
-
-<main>
-  <h2 class="section-title">Browse by Category</h2>
-  <div class="cats" id="cats"></div>
-
-  <div id="browse">
-    <div class="filters">
-      <div><label>Search</label><input id="fSearch" placeholder="What are you looking for?" oninput="render()"></div>
-      <div><label>Category</label><select id="fCat" onchange="render()"></select></div>
-      <div><label>City</label><select id="fCity" onchange="render()"></select></div>
-      <div><label>Min Price (Rs)</label><input id="fMin" type="number" min="0" placeholder="0" oninput="render()"></div>
-      <div><label>Max Price (Rs)</label><input id="fMax" type="number" min="0" placeholder="Any" oninput="render()"></div>
-      <div><label>Sort By</label><select id="fSort" onchange="render()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-    </div>
-
-    <div class="toolbar">
-      <h2 id="listTitle">Fresh Ads</h2>
-      <div class="tabs">
-        <button class="tab active" data-view="all" onclick="setView('all')">All Ads</button>
-        <button class="tab" data-view="favorites" onclick="setView('favorites')">♥ Favorites</button>
-        <button class="tab" data-view="mine" onclick="setView('mine')">My Ads</button>
-      </div>
-    </div>
-    <div id="adsArea"></div>
+<main id="adsSection">
+  <div class="chips" id="catChips"></div>
+  <div class="filters">
+    <select id="cityFilter"><option value="">All Cities</option></select>
+    <input id="minPrice" type="number" placeholder="Min price (Rs)">
+    <input id="maxPrice" type="number" placeholder="Max price (Rs)">
+    <select id="sortFilter"><option value="new">Newest first</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
   </div>
-
+  <div class="tabs">
+    <button class="tab active" data-tab="all">All Ads</button>
+    <button class="tab" data-tab="fav">♥ Favorites</button>
+    <button class="tab" data-tab="mine">My Ads</button>
+  </div>
+  <div id="adsGrid" class="grid"></div>
+  <div id="emptyState" class="empty" style="display:none"><div class="big">🛍️</div><h3>No ads yet</h3><p>Be the first seller in Pakistan Marketplace. Post your ad for free.</p></div>
   <section class="owner">
     <div class="monogram">FH</div>
-    <div>
-      <div class="eyebrow">Founder &amp; Owner</div>
-      <h2>Faizan <em>Hashmi</em></h2>
-      <p>This marketplace belongs solely to <strong>Faizan Hashmi</strong> and is run by him — built for the people of Pakistan so anyone can buy and sell from their mobile, safely and easily. Your ads and chats here are yours.</p>
-    </div>
+    <div class="role">FOUNDER &amp; OWNER</div>
+    <h2>Faizan <em>Hashmi</em></h2>
+    <p>This website belongs solely to Faizan Hashmi and is run by him — built for the people of Pakistan so anyone can buy and sell from their mobile, without depending on anyone.</p>
   </section>
 </main>
+<footer>© 2026 <strong>Pakistan Marketplace</strong> — Made in Pakistan 🇵🇰 · Owner: <strong>Faizan Hashmi</strong></footer>
 
-<footer>
-  <p><strong>Pakistan Marketplace</strong> — Buy &amp; sell across Pakistan</p>
-  <p style="margin-top:8px">© 2026 Pakistan Marketplace — Made in Pakistan 🇵🇰 · Owner: <strong>Faizan Hashmi</strong></p>
-</footer>
+<!-- Auth Modal -->
+<div class="modal-bg" id="authModal"><div class="modal">
+  <button class="close-x" onclick="closeModal('authModal')">✕</button>
+  <h2 id="authTitle">Sign In</h2>
+  <p class="sub">Sign in to post ads and chat with buyers and sellers.</p>
+  <div class="error" id="authError"></div>
+  <div class="field" id="nameField" style="display:none"><label>Your Name</label><input id="authName" placeholder="e.g. Ahmed Khan"></div>
+  <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
+  <div class="field"><label>Password</label><input id="authPass" type="password" placeholder="At least 6 characters"></div>
+  <button class="btn-full" id="authSubmit">Sign In</button>
+  <div style="text-align:center"><button class="link-btn" id="authToggle">New here? Create an account</button></div>
+</div></div>
 
-<!-- Post / Edit Ad -->
-<div class="modal-bg" id="postModal">
-  <div class="modal">
-    <div class="modal-head"><h2 id="postTitle">Post Your Ad</h2><button class="close" onclick="closeModal('postModal')">×</button></div>
-    <form id="postForm" onsubmit="saveAd(event)">
-      <input type="hidden" id="adId">
-      <div class="form-grid">
-        <div class="field full"><label>Ad Title *</label><input id="adTitle" required maxlength="90" placeholder="e.g. Samsung Galaxy A54 — 8GB RAM, box packed"></div>
-        <div class="field"><label>Price (Rs) *</label><input id="adPrice" required type="number" min="1" placeholder="e.g. 65000"></div>
-        <div class="field"><label>Your Name *</label><input id="adSeller" required maxlength="50" placeholder="Your name"></div>
-        <div class="field"><label>Category *</label><select id="adCat" required></select></div>
-        <div class="field"><label>City *</label><select id="adCity" required></select></div>
-        <div class="field"><label>Condition *</label><select id="adCond"><option>Used</option><option>New</option><option>Like New</option><option>For Parts</option></select></div>
-        <div class="field"><label>Photo</label><input id="adPhoto" type="file" accept="image/*" onchange="previewPhoto(event)"></div>
-        <div class="field full"><div class="photo-preview" id="photoPreview"><img id="photoImg" alt="Ad photo preview"></div></div>
-        <div class="field full"><label>Description *</label><textarea id="adDesc" required maxlength="2000" placeholder="Write full details: condition, warranty, reason for selling, delivery options..."></textarea></div>
-      </div>
-      <div class="action-row">
-        <button class="btn btn-green" type="submit" style="flex:1">Publish Ad</button>
-        <button class="btn btn-light" type="button" onclick="closeModal('postModal')">Cancel</button>
-      </div>
-    </form>
+<!-- Sell / Edit Modal -->
+<div class="modal-bg" id="sellModal"><div class="modal">
+  <button class="close-x" onclick="closeModal('sellModal')">✕</button>
+  <h2 id="sellTitle">Post a Free Ad</h2>
+  <p class="sub">Your ad will be visible to everyone in Pakistan.</p>
+  <div class="error" id="sellError"></div>
+  <div class="field"><label>Ad Title *</label><input id="adTitle" placeholder="e.g. iPhone 13 Pro Max 256GB"></div>
+  <div class="form-row">
+    <div class="field"><label>Price (Rs) *</label><input id="adPrice" type="number" placeholder="e.g. 185000"></div>
+    <div class="field"><label>City *</label><select id="adCity"></select></div>
   </div>
-</div>
-
-<!-- Ad Detail -->
-<div class="modal-bg" id="detailModal">
-  <div class="modal">
-    <div class="modal-head"><h2>Ad Details</h2><button class="close" onclick="closeModal('detailModal')">×</button></div>
-    <div id="detailBody"></div>
+  <div class="form-row">
+    <div class="field"><label>Category *</label><select id="adCategory"></select></div>
+    <div class="field"><label>Condition</label><select id="adCondition"><option>Used</option><option>New</option><option>Like New</option></select></div>
   </div>
-</div>
+  <div class="field"><label>WhatsApp Number (optional)</label><input id="adWhatsapp" placeholder="e.g. 03001234567"></div>
+  <div class="field"><label>Description</label><textarea id="adDesc" placeholder="Write details about your item..."></textarea></div>
+  <div class="field"><label>Photo</label><input id="adPhoto" type="file" accept="image/*"><div id="photoPreview" style="margin-top:8px"></div></div>
+  <button class="btn-full" id="adSubmit">Publish Ad</button>
+</div></div>
 
-<!-- Chat -->
-<div class="modal-bg" id="chatModal">
-  <div class="modal">
-    <div class="modal-head"><h2 id="chatTitle">Chat with Seller</h2><button class="close" onclick="closeModal('chatModal')">×</button></div>
-    <div class="chat-box" id="chatBox"></div>
-    <div class="offer-row">
-      <input id="offerAmount" type="number" min="1" placeholder="Your offer in Rs, e.g. 50000">
-      <button class="btn btn-gold" onclick="sendOffer()">Make Offer</button>
-    </div>
-    <div class="chat-input">
-      <input id="chatText" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMessage()">
-      <button class="btn btn-green" onclick="sendMessage()">Send</button>
-    </div>
-    <p style="color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6">Stay safe: chat inside Pakistan Marketplace, meet in a public place, and check the item before paying.</p>
+<!-- Detail Modal -->
+<div class="modal-bg" id="detailModal"><div class="modal" id="detailContent"></div></div>
+
+<!-- Chats Modal -->
+<div class="modal-bg" id="chatsModal"><div class="modal">
+  <button class="close-x" onclick="closeModal('chatsModal')">✕</button>
+  <h2>My Chats</h2>
+  <p class="sub">Your conversations with buyers and sellers.</p>
+  <div id="chatsList"></div>
+</div></div>
+
+<!-- Chat Modal -->
+<div class="modal-bg" id="chatModal"><div class="modal">
+  <button class="close-x" onclick="closeChat()">✕</button>
+  <h2 id="chatTitle">Chat</h2>
+  <p class="sub" id="chatSub"></p>
+  <div class="quick-row">
+    <button class="small-btn" onclick="makeOffer()">💰 Make Offer</button>
+    <button class="small-btn" onclick="shareWhatsapp()">📱 Share My WhatsApp</button>
   </div>
-</div>
+  <div class="chat-box" id="chatBox"></div>
+  <div class="chat-input-row"><input id="chatInput" placeholder="Write a message..."><button id="chatSend">Send</button></div>
+</div></div>
 
 <div class="toast" id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const CATEGORIES=[
- {name:'Mobiles',icon:'📱'},{name:'Cars',icon:'🚗'},{name:'Bikes',icon:'🏍️'},{name:'Property',icon:'🏠'},
- {name:'Electronics',icon:'📺'},{name:'Furniture',icon:'🛋️'},{name:'Fashion',icon:'👕'},{name:'Jobs & Services',icon:'💼'},
- {name:'Animals',icon:'🐐'},{name:'Books & Sports',icon:'⚽'},{name:'Kids',icon:'🧸'},{name:'Other',icon:'📦'}
-];
-const CITIES=['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Sialkot','Gujranwala','Hyderabad','Bahawalpur','Sargodha','Abbottabad','Mardan','Sukkur','Larkana','Sheikhupura','Rahim Yar Khan','Jhang','Dera Ghazi Khan','Gujrat','Sahiwal','Wah Cantonment','Kasur','Okara','Chiniot','Kamoke','Hafizabad','Sadiqabad','Mirpur Khas','Burewala','Kohat','Khanewal','Dera Ismail Khan','Turbat','Muzaffargarh','Gilgit','Skardu','Muzaffarabad','Mirpur','Other'];
-let view='all', activeCat='All', currentPhoto='', chatAdId=null;
+firebase.initializeApp({
+  apiKey: "AIzaSyA5ubdH8D34AWOEfO0MZyQROhwvTgrzv44",
+  authDomain: "pakistan-marketplace-faizan.firebaseapp.com",
+  projectId: "pakistan-marketplace-faizan",
+  storageBucket: "pakistan-marketplace-faizan.firebasestorage.app",
+  messagingSenderId: "325098440254",
+  appId: "1:325098440254:web:aa0aa1dc15c8f6c3abf36f"
+});
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-const $=id=>document.getElementById(id);
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
-const catIcon=name=>(CATEGORIES.find(c=>c.name===name)||{icon:'📦'}).icon;
-const timeAgo=ts=>{const s=(Date.now()-ts)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hours ago';return Math.floor(s/86400)+' days ago'};
+const CATEGORIES = ["Mobiles","Cars","Bikes","Property","Electronics","Fashion","Furniture","Jobs","Animals","Services","Kids","Other"];
+const CAT_ICONS = {Mobiles:"📱",Cars:"🚗",Bikes:"🏍️",Property:"🏠",Electronics:"💻",Fashion:"👕",Furniture:"🛋️",Jobs:"💼",Animals:"🐐",Services:"🔧",Kids:"🧸",Other:"📦"};
+const CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Gujranwala","Sialkot","Bahawalpur","Sargodha","Sukkur","Larkana","Mardan","Abbottabad","Gujrat","Jhelum","Sahiwal","Okara","Kasur","Rahim Yar Khan","Dera Ghazi Khan","Mirpur","Muzaffarabad","Gilgit","Skardu","Other"];
 
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function getAds(){return load('pm_ads',[])}
-function setAds(a){save('pm_ads',a)}
-function getFavs(){return load('pm_favs',[])}
-function closeModal(id){$(id).classList.remove('open')}
-function openModal(id){$(id).classList.add('open')}
-document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+let currentUser = null;
+let allAds = [];
+let activeCat = "";
+let activeTab = "all";
+let editingAdId = null;
+let photoData = "";
+let currentChatId = null;
+let currentChatAd = null;
+let chatUnsub = null;
+let favorites = JSON.parse(localStorage.getItem("pm_favorites") || "[]");
 
-function init(){
-  $('cats').innerHTML=CATEGORIES.map(c=>`<button class="cat" data-cat="${esc(c.name)}" onclick="pickCat('${esc(c.name)}')"><span class="ic">${c.icon}</span>${esc(c.name)}</button>`).join('');
-  $('fCat').innerHTML='<option value="All">All Categories</option>'+CATEGORIES.map(c=>`<option>${esc(c.name)}</option>`).join('');
-  $('adCat').innerHTML=CATEGORIES.map(c=>`<option>${esc(c.name)}</option>`).join('');
-  $('fCity').innerHTML='<option value="All">All Cities</option>'+CITIES.map(c=>`<option>${esc(c)}</option>`).join('');
-  $('adCity').innerHTML=CITIES.map(c=>`<option>${esc(c)}</option>`).join('');
-  render();
-}
-function goHome(e){e.preventDefault();setView('all');window.scrollTo({top:0,behavior:'smooth'})}
-function applySearch(){$('fSearch').value=$('topSearch').value;render();$('browse').scrollIntoView({behavior:'smooth'})}
-function pickCat(name){activeCat=(activeCat===name?'All':name);$('fCat').value=activeCat;render();$('browse').scrollIntoView({behavior:'smooth'})}
-function setView(v){view=v;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));render();$('browse').scrollIntoView({behavior:'smooth'})}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtPrice = n => "Rs " + Number(n || 0).toLocaleString("en-PK");
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3200); }
+function openModal(id){ $(id).classList.add("open"); }
+function closeModal(id){ $(id).classList.remove("open"); }
+document.querySelectorAll(".modal-bg").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) m.classList.remove("open"); }));
 
-function filteredAds(){
-  let ads=getAds();
-  const q=$('fSearch').value.trim().toLowerCase(), cat=$('fCat').value, city=$('fCity').value;
-  const min=Number($('fMin').value||0), max=Number($('fMax').value||0), favs=getFavs();
-  if(view==='favorites')ads=ads.filter(a=>favs.includes(a.id));
-  if(view==='mine')ads=ads.filter(a=>a.mine);
-  if(cat!=='All')ads=ads.filter(a=>a.category===cat);
-  if(city!=='All')ads=ads.filter(a=>a.city===city);
-  if(min)ads=ads.filter(a=>a.price>=min);
-  if(max)ads=ads.filter(a=>a.price<=max);
-  if(q)ads=ads.filter(a=>(a.title+' '+a.description+' '+a.category+' '+a.city).toLowerCase().includes(q));
-  const sort=$('fSort').value;
-  ads.sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:b.created-a.created);
-  return ads;
-}
+/* ---------- Setup selects & chips ---------- */
+$("cityFilter").innerHTML = '<option value="">All Cities</option>' + CITIES.map(c=>`<option>${c}</option>`).join("");
+$("adCity").innerHTML = CITIES.map(c=>`<option>${c}</option>`).join("");
+$("adCategory").innerHTML = CATEGORIES.map(c=>`<option>${c}</option>`).join("");
+$("catChips").innerHTML = `<button class="chip active" data-cat="">All</button>` + CATEGORIES.map(c=>`<button class="chip" data-cat="${c}">${CAT_ICONS[c]} ${c}</button>`).join("");
+document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+  ch.classList.add("active"); activeCat = ch.dataset.cat; renderAds();
+});
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  t.classList.add("active"); activeTab = t.dataset.tab; renderAds();
+});
+["searchInput","cityFilter","minPrice","maxPrice","sortFilter"].forEach(id=>$(id).addEventListener("input",renderAds));
+$("searchBtn").onclick = renderAds;
+$("searchInput").addEventListener("keydown",e=>{ if(e.key==="Enter") renderAds(); });
 
-function render(){
-  document.querySelectorAll('.cat').forEach(el=>el.classList.toggle('active',el.dataset.cat===$('fCat').value));
-  $('listTitle').textContent=view==='favorites'?'♥ My Favorites':view==='mine'?'My Ads':'Fresh Ads';
-  const ads=filteredAds(), favs=getFavs(), area=$('adsArea');
-  if(!ads.length){
-    const isAll=view==='all'&&!getAds().length;
-    area.innerHTML=`<div class="empty"><div class="big">🛒</div>
-      <h3>${isAll?'No ads yet — be the first seller!':'Nothing found here'}</h3>
-      <p>${isAll?'Pakistan Marketplace is brand new and waiting for its first ad. Post your mobile, bike, car or anything you want to sell — it is completely free.':'Try changing your search or filters, or post your own ad.'}</p>
-      <button class="btn btn-green" onclick="openPost()">+ Post a Free Ad</button></div>`;
-    return;
+/* ---------- Auth ---------- */
+let authMode = "signin";
+function renderAuth(){
+  const area = $("authArea");
+  if(currentUser){
+    const name = currentUser.displayName || currentUser.email.split("@")[0];
+    area.innerHTML = `<span class="user-chip"><span class="avatar">${esc(name.charAt(0).toUpperCase())}</span>${esc(name)} <button class="nav-btn" onclick="signOut()">Sign Out</button></span>`;
+    $("chatsBtn").style.display = "";
+  } else {
+    area.innerHTML = `<button class="nav-btn" onclick="openAuth('signin')">Sign In</button> <button class="nav-btn" onclick="openAuth('signup')">Sign Up</button>`;
+    $("chatsBtn").style.display = "none";
   }
-  area.innerHTML='<div class="grid">'+ads.map(a=>`
-    <article class="card">
-      <div class="card-img" onclick="openDetail('${a.id}')" style="cursor:pointer">
-        ${a.photo?`<img src="${a.photo}" alt="${esc(a.title)}">`:catIcon(a.category)}
-        ${a.sold?'<span class="sold-badge">SOLD</span>':''}
+  renderAds();
+}
+function openAuth(mode){
+  authMode = mode;
+  $("authTitle").textContent = mode === "signup" ? "Create Account" : "Sign In";
+  $("authSubmit").textContent = mode === "signup" ? "Create Account" : "Sign In";
+  $("nameField").style.display = mode === "signup" ? "" : "none";
+  $("authToggle").textContent = mode === "signup" ? "Already have an account? Sign in" : "New here? Create an account";
+  $("authError").style.display = "none";
+  openModal("authModal");
+}
+$("authToggle").onclick = () => openAuth(authMode === "signup" ? "signin" : "signup");
+$("authSubmit").onclick = async () => {
+  const email = $("authEmail").value.trim();
+  const pass = $("authPass").value;
+  const name = $("authName").value.trim();
+  const err = $("authError");
+  err.style.display = "none";
+  if(!email || !pass){ err.textContent = "Please enter email and password."; err.style.display="block"; return; }
+  if(authMode === "signup" && !name){ err.textContent = "Please enter your name."; err.style.display="block"; return; }
+  $("authSubmit").disabled = true;
+  try{
+    if(authMode === "signup"){
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await cred.user.updateProfile({ displayName: name });
+      toast("Welcome to Pakistan Marketplace, " + name + "!");
+    } else {
+      await auth.signInWithEmailAndPassword(email, pass);
+      toast("Welcome back!");
+    }
+    closeModal("authModal");
+  }catch(e){
+    err.textContent = friendlyAuthError(e);
+    err.style.display = "block";
+  }finally{ $("authSubmit").disabled = false; }
+};
+function friendlyAuthError(e){
+  const c = e.code || "";
+  if(c.includes("email-already-in-use")) return "This email already has an account. Please sign in.";
+  if(c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "Wrong email or password. Please try again.";
+  if(c.includes("weak-password")) return "Password must be at least 6 characters.";
+  if(c.includes("invalid-email")) return "Please enter a valid email address.";
+  if(c.includes("network")) return "Network problem. Check your internet and try again.";
+  return e.message || "Something went wrong. Please try again.";
+}
+async function signOut(){ await auth.signOut(); toast("Signed out. Allah Hafiz!"); }
+auth.onAuthStateChanged(user => { currentUser = user; renderAuth(); });
+
+/* ---------- Ads (live) ---------- */
+db.collection("ads").orderBy("createdAt","desc").onSnapshot(snap => {
+  allAds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderAds();
+}, err => { console.error(err); toast("Could not load ads. Check internet."); });
+
+function renderAds(){
+  const q = $("searchInput").value.trim().toLowerCase();
+  const city = $("cityFilter").value;
+  const min = Number($("minPrice").value) || 0;
+  const max = Number($("maxPrice").value) || Infinity;
+  const sort = $("sortFilter").value;
+  let ads = allAds.filter(a =>
+    (!activeCat || a.category === activeCat) &&
+    (!city || a.city === city) &&
+    Number(a.price) >= min && Number(a.price) <= max &&
+    (!q || (a.title + " " + a.description + " " + a.category + " " + a.city).toLowerCase().includes(q))
+  );
+  if(activeTab === "fav") ads = ads.filter(a => favorites.includes(a.id));
+  if(activeTab === "mine") ads = currentUser ? ads.filter(a => a.sellerUid === currentUser.uid) : [];
+  if(sort === "low") ads.sort((a,b)=>a.price-b.price);
+  if(sort === "high") ads.sort((a,b)=>b.price-a.price);
+
+  $("emptyState").style.display = ads.length ? "none" : "block";
+  if(!ads.length && activeTab === "mine" && !currentUser){
+    $("emptyState").innerHTML = `<div class="big">🔐</div><h3>Sign in to see your ads</h3><p>Create a free account to post and manage your ads.</p>`;
+  } else if(!ads.length){
+    $("emptyState").innerHTML = `<div class="big">🛍️</div><h3>No ads found</h3><p>Be the first seller in Pakistan Marketplace. Post your ad for free.</p>`;
+  }
+  $("adsGrid").innerHTML = ads.map(a => {
+    const mine = currentUser && a.sellerUid === currentUser.uid;
+    const fav = favorites.includes(a.id);
+    return `<div class="card">
+      <div class="card-img">${a.photo ? `<img src="${a.photo}" alt="">` : (CAT_ICONS[a.category] || "📦")}
+        ${a.status === "sold" ? '<span class="sold-tag">SOLD</span>' : ""}
+        <button class="fav" onclick="toggleFav('${a.id}')">${fav ? "♥" : "♡"}</button>
       </div>
-      <button class="fav ${favs.includes(a.id)?'on':''}" onclick="toggleFav('${a.id}')" title="Favorite">${favs.includes(a.id)?'♥':'♡'}</button>
       <div class="card-body">
-        <div class="price">${money(a.price)}</div>
-        <div class="card-title">${esc(a.title)}</div>
-        <div class="meta">📍 ${esc(a.city)} · ${esc(a.condition)}<br>${esc(a.category)} · ${timeAgo(a.created)}</div>
-        <div class="card-actions">
-          <button onclick="openDetail('${a.id}')">View</button>
-          <button onclick="openChat('${a.id}')">💬 Chat</button>
+        <div class="price">${fmtPrice(a.price)}</div>
+        <h3>${esc(a.title)}</h3>
+        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}</div>
+        <div class="card-btns">
+          <button class="small-btn primary" onclick="openDetail('${a.id}')">View Ad</button>
+          ${mine ? `<button class="small-btn" onclick="openEdit('${a.id}')">Edit</button>
+                    <button class="small-btn" onclick="toggleSold('${a.id}')">${a.status === "sold" ? "Mark Active" : "Mark Sold"}</button>
+                    <button class="small-btn danger" onclick="deleteAd('${a.id}')">Delete</button>`
+                 : `<button class="small-btn" onclick="startChat('${a.id}')">💬 Chat</button>`}
         </div>
       </div>
-    </article>`).join('')+'</div>';
+    </div>`;
+  }).join("");
 }
-
 function toggleFav(id){
-  let favs=getFavs();
-  if(favs.includes(id)){favs=favs.filter(f=>f!==id);toast('Removed from favorites')}
-  else{favs.push(id);toast('Added to favorites ♥')}
-  save('pm_favs',favs);render();
+  favorites = favorites.includes(id) ? favorites.filter(f=>f!==id) : [...favorites, id];
+  localStorage.setItem("pm_favorites", JSON.stringify(favorites));
+  renderAds();
 }
 
-function openPost(){
-  $('postForm').reset();$('adId').value='';currentPhoto='';
-  $('photoPreview').style.display='none';$('postTitle').textContent='Post Your Ad';
-  const savedName=localStorage.getItem('pm_seller_name');if(savedName)$('adSeller').value=savedName;
-  openModal('postModal');
+/* ---------- Post / Edit Ad ---------- */
+function openSell(){
+  if(!currentUser){ toast("Please sign in first to post an ad."); openAuth("signup"); return; }
+  editingAdId = null; photoData = "";
+  $("sellTitle").textContent = "Post a Free Ad";
+  $("adSubmit").textContent = "Publish Ad";
+  ["adTitle","adPrice","adWhatsapp","adDesc"].forEach(id=>$(id).value="");
+  $("adPhoto").value = ""; $("photoPreview").innerHTML = "";
+  $("sellError").style.display = "none";
+  openModal("sellModal");
 }
-function previewPhoto(e){
-  const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{currentPhoto=reader.result;$('photoImg').src=currentPhoto;$('photoPreview').style.display='block'};
-  reader.readAsDataURL(file);
+$("sellBtn").onclick = openSell;
+
+function openEdit(id){
+  const a = allAds.find(x=>x.id===id); if(!a) return;
+  editingAdId = id; photoData = a.photo || "";
+  $("sellTitle").textContent = "Edit Ad";
+  $("adSubmit").textContent = "Save Changes";
+  $("adTitle").value = a.title; $("adPrice").value = a.price;
+  $("adCity").value = a.city; $("adCategory").value = a.category;
+  $("adCondition").value = a.condition || "Used";
+  $("adWhatsapp").value = a.whatsapp || "";
+  $("adDesc").value = a.description || "";
+  $("photoPreview").innerHTML = photoData ? `<img src="${photoData}" style="width:120px;border-radius:12px">` : "";
+  $("sellError").style.display = "none";
+  openModal("sellModal");
 }
-function saveAd(e){
-  e.preventDefault();
-  const id=$('adId').value||('ad_'+Date.now());
-  const ads=getAds(), existing=ads.find(a=>a.id===id);
-  const ad={
-    id,title:$('adTitle').value.trim(),price:Number($('adPrice').value),
-    seller:$('adSeller').value.trim(),category:$('adCat').value,city:$('adCity').value,
-    condition:$('adCond').value,description:$('adDesc').value.trim(),
-    photo:currentPhoto||(existing?existing.photo:''),
-    sold:existing?existing.sold:false,mine:true,
-    created:existing?existing.created:Date.now()
+
+$("adPhoto").addEventListener("change", e => {
+  const file = e.target.files[0]; if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, 800 / img.width);
+    canvas.width = img.width * scale; canvas.height = img.height * scale;
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    photoData = canvas.toDataURL("image/jpeg", 0.72);
+    $("photoPreview").innerHTML = `<img src="${photoData}" style="width:120px;border-radius:12px">`;
+    URL.revokeObjectURL(img.src);
   };
-  localStorage.setItem('pm_seller_name',ad.seller);
-  if(existing){Object.assign(existing,ad);toast('Ad updated successfully ✓')}
-  else{ads.unshift(ad);toast('Your ad is live! 🎉')}
-  setAds(ads);closeModal('postModal');setView(existing?'mine':'all');
+  img.src = URL.createObjectURL(file);
+});
+
+$("adSubmit").onclick = async () => {
+  const err = $("sellError"); err.style.display = "none";
+  const title = $("adTitle").value.trim();
+  const price = Number($("adPrice").value);
+  if(!title || !price){ err.textContent = "Please enter ad title and price."; err.style.display="block"; return; }
+  if(photoData && photoData.length > 700000){ err.textContent = "Photo is too large. Please choose a smaller photo."; err.style.display="block"; return; }
+  $("adSubmit").disabled = true;
+  const data = {
+    title, price,
+    city: $("adCity").value,
+    category: $("adCategory").value,
+    condition: $("adCondition").value,
+    whatsapp: $("adWhatsapp").value.trim(),
+    description: $("adDesc").value.trim(),
+    photo: photoData || "",
+    sellerUid: currentUser.uid,
+    sellerName: currentUser.displayName || currentUser.email.split("@")[0],
+    sellerEmail: currentUser.email
+  };
+  try{
+    if(editingAdId){
+      await db.collection("ads").doc(editingAdId).update(data);
+      toast("Ad updated successfully!");
+    } else {
+      data.status = "active";
+      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("ads").add(data);
+      toast("Your ad is live for all of Pakistan! 🎉");
+    }
+    closeModal("sellModal");
+  }catch(e){
+    err.textContent = "Could not publish: " + e.message;
+    err.style.display = "block";
+  }finally{ $("adSubmit").disabled = false; }
+};
+
+async function toggleSold(id){
+  const a = allAds.find(x=>x.id===id); if(!a) return;
+  await db.collection("ads").doc(id).update({ status: a.status === "sold" ? "active" : "sold" });
+  toast(a.status === "sold" ? "Ad is active again." : "Marked as sold. Mubarak!");
 }
-function editAd(id){
-  const a=getAds().find(x=>x.id===id);if(!a)return;
-  closeModal('detailModal');
-  $('adId').value=a.id;$('adTitle').value=a.title;$('adPrice').value=a.price;
-  $('adSeller').value=a.seller;$('adCat').value=a.category;$('adCity').value=a.city;
-  $('adCond').value=a.condition;$('adDesc').value=a.description;currentPhoto=a.photo||'';
-  if(a.photo){$('photoImg').src=a.photo;$('photoPreview').style.display='block'}else $('photoPreview').style.display='none';
-  $('postTitle').textContent='Edit Your Ad';openModal('postModal');
-}
-function deleteAd(id){
-  if(!confirm('Delete this ad permanently?'))return;
-  setAds(getAds().filter(a=>a.id!==id));
-  save('pm_favs',getFavs().filter(f=>f!==id));
-  closeModal('detailModal');render();toast('Ad deleted');
-}
-function toggleSold(id){
-  const ads=getAds(),a=ads.find(x=>x.id===id);if(!a)return;
-  a.sold=!a.sold;setAds(ads);render();openDetail(id);
-  toast(a.sold?'Marked as sold ✓':'Marked as active again');
-}
-function reportAd(id){
-  const reason=prompt('Why are you reporting this ad?');if(!reason)return;
-  const reports=load('pm_reports',[]);reports.push({adId:id,reason,at:Date.now()});save('pm_reports',reports);
-  toast('Thank you. Your report has been saved.');
+async function deleteAd(id){
+  if(!confirm("Delete this ad permanently?")) return;
+  await db.collection("ads").doc(id).delete();
+  toast("Ad deleted.");
 }
 
+/* ---------- Ad Detail ---------- */
 function openDetail(id){
-  const a=getAds().find(x=>x.id===id);if(!a)return;
-  const favs=getFavs();
-  $('detailBody').innerHTML=`
-    <div class="detail-img">${a.photo?`<img src="${a.photo}" alt="${esc(a.title)}">`:catIcon(a.category)}</div>
-    <div class="detail-price">${money(a.price)} ${a.sold?'<span class="sold-badge" style="position:static">SOLD</span>':''}</div>
-    <h3 style="font-size:22px;line-height:1.35">${esc(a.title)}</h3>
-    <div class="chips">
-      <span class="chip">📍 ${esc(a.city)}</span><span class="chip">${catIcon(a.category)} ${esc(a.category)}</span>
-      <span class="chip">Condition: ${esc(a.condition)}</span><span class="chip">Posted ${timeAgo(a.created)}</span>
-    </div>
-    <p class="desc">${esc(a.description)}</p>
-    <div class="seller-box">
-      <div><strong>${esc(a.seller)}</strong><div style="color:var(--muted);font-size:13px">Seller on Pakistan Marketplace</div></div>
-      <button class="btn btn-green" onclick="openChat('${a.id}')">💬 Chat with Seller</button>
-    </div>
-    <div class="action-row">
-      <button class="btn btn-light" onclick="toggleFav('${a.id}');openDetail('${a.id}')">${favs.includes(a.id)?'♥ Favorited':'♡ Add to Favorites'}</button>
-      <button class="btn btn-light" onclick="shareAd('${a.id}')">Share Ad</button>
-      <button class="btn btn-red" onclick="reportAd('${a.id}')">Report Ad</button>
-    </div>
-    ${a.mine?`<div class="action-row">
-      <button class="btn btn-gold" onclick="editAd('${a.id}')">✏️ Edit Ad</button>
-      <button class="btn btn-light" onclick="toggleSold('${a.id}')">${a.sold?'Mark Active':'Mark as Sold'}</button>
-      <button class="btn btn-red" onclick="deleteAd('${a.id}')">Delete Ad</button>
-    </div>`:''}`;
-  openModal('detailModal');
-}
-function shareAd(id){
-  const a=getAds().find(x=>x.id===id);if(!a)return;
-  const text=`${a.title} — ${money(a.price)} in ${a.city} on Pakistan Marketplace`;
-  if(navigator.share){navigator.share({title:a.title,text,url:location.href}).catch(()=>{})}
-  else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+location.href);toast('Ad link copied ✓')}
+  const a = allAds.find(x=>x.id===id); if(!a) return;
+  const mine = currentUser && a.sellerUid === currentUser.uid;
+  const wa = (a.whatsapp || "").replace(/\D/g,"");
+  $("detailContent").innerHTML = `
+    <button class="close-x" onclick="closeModal('detailModal')">✕</button>
+    ${a.photo ? `<img class="detail-img" src="${a.photo}" alt="">` : `<div class="detail-img">${CAT_ICONS[a.category] || "📦"}</div>`}
+    <div class="price" style="font-size:26px">${fmtPrice(a.price)} ${a.status==="sold" ? '<span class="sold-tag" style="position:static">SOLD</span>' : ""}</div>
+    <h2 style="margin:6px 0">${esc(a.title)}</h2>
+    <p class="sub">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: <strong>${esc(a.sellerName || "Seller")}</strong></p>
+    <p style="line-height:1.6;margin-bottom:16px">${esc(a.description || "No description provided.")}</p>
+    ${mine ? `<button class="btn-full" onclick="closeModal('detailModal');openEdit('${a.id}')">Edit My Ad</button>`
+           : `<button class="btn-full" onclick="closeModal('detailModal');startChat('${a.id}')">💬 Chat with Seller</button>
+              ${wa ? `<a href="https://wa.me/${wa.startsWith("92") ? wa : "92" + wa.replace(/^0/,"")}" target="_blank" style="display:block;text-align:center;margin-top:12px;background:#25D366;color:#fff;border-radius:999px;padding:14px;font-weight:900;text-decoration:none">📱 WhatsApp Seller</a>` : ""}`}
+    <p class="sub" style="margin-top:14px">🛡️ Safety: Meet in a public place, check the item before paying, never pay in advance to strangers.</p>`;
+  openModal("detailModal");
 }
 
-/* In-website chat */
-function getChats(){return load('pm_chats',{})}
-function openChat(id){
-  const a=getAds().find(x=>x.id===id);if(!a)return;
-  chatAdId=id;closeModal('detailModal');
-  $('chatTitle').textContent='Chat with '+a.seller;
-  renderChat();openModal('chatModal');
-  setTimeout(()=>$('chatText').focus(),150);
+/* ---------- Chat ---------- */
+async function startChat(adId){
+  if(!currentUser){ toast("Please sign in first to chat."); openAuth("signin"); return; }
+  const a = allAds.find(x=>x.id===adId); if(!a) return;
+  if(a.sellerUid === currentUser.uid){ toast("This is your own ad."); return; }
+  const chatId = adId + "_" + currentUser.uid;
+  const ref = db.collection("chats").doc(chatId);
+  const snap = await ref.get();
+  if(!snap.exists){
+    await ref.set({
+      adId, adTitle: a.title, adPrice: a.price,
+      buyerUid: currentUser.uid,
+      buyerName: currentUser.displayName || currentUser.email.split("@")[0],
+      sellerUid: a.sellerUid, sellerName: a.sellerName || "Seller",
+      participants: [currentUser.uid, a.sellerUid],
+      lastMessage: "", updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
+  openChat(chatId, a.title, "Seller: " + (a.sellerName || "Seller"));
 }
-function renderChat(){
-  const a=getAds().find(x=>x.id===chatAdId);
-  const msgs=(getChats()[chatAdId]||[]);
-  $('chatBox').innerHTML=(a?`<div class="msg offer" style="align-self:stretch">${esc(a.title)}<br>${money(a.price)} · ${esc(a.city)}</div>`:'')+
-    (msgs.length?msgs.map(m=>m.type==='offer'
-      ?`<div class="msg offer">💰 Offer: ${money(m.amount)}<small>${new Date(m.at).toLocaleString()}</small></div>`
-      :`<div class="msg ${m.from}">${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')
-    :'<div class="chat-empty">👋 Assalamualaikum!<br>Say hello to the seller and ask anything about this item.</div>');
-  $('chatBox').scrollTop=$('chatBox').scrollHeight;
+
+function openChat(chatId, title, sub){
+  currentChatId = chatId;
+  $("chatTitle").textContent = title;
+  $("chatSub").textContent = sub;
+  $("chatBox").innerHTML = "";
+  openModal("chatModal");
+  if(chatUnsub) chatUnsub();
+  chatUnsub = db.collection("chats").doc(chatId).collection("messages")
+    .orderBy("createdAt","asc").onSnapshot(snap => {
+      $("chatBox").innerHTML = snap.docs.map(d => {
+        const m = d.data();
+        if(m.type === "offer") return `<div class="msg offer">💰 Offer: ${fmtPrice(m.amount)}<br><small>${esc(m.senderName)}</small></div>`;
+        return `<div class="msg ${m.senderUid === currentUser.uid ? "me" : "them"}">${esc(m.text)}</div>`;
+      }).join("") || '<p class="sub" style="text-align:center">Assalamualaikum! Start the conversation 👋</p>';
+      $("chatBox").scrollTop = $("chatBox").scrollHeight;
+    });
 }
-function pushMessage(msg){
-  const chats=getChats();chats[chatAdId]=chats[chatAdId]||[];
-  chats[chatAdId].push(msg);save('pm_chats',chats);renderChat();
+function closeChat(){ if(chatUnsub){ chatUnsub(); chatUnsub = null; } currentChatId = null; closeModal("chatModal"); }
+
+async function sendMessage(text, type, amount){
+  if(!currentChatId || !currentUser) return;
+  const msg = {
+    text: text || "", type: type || "text",
+    senderUid: currentUser.uid,
+    senderName: currentUser.displayName || currentUser.email.split("@")[0],
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  if(amount) msg.amount = amount;
+  await db.collection("chats").doc(currentChatId).collection("messages").add(msg);
+  await db.collection("chats").doc(currentChatId).update({
+    lastMessage: type === "offer" ? "Offer: " + fmtPrice(amount) : text,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
 }
-function sendMessage(){
-  const text=$('chatText').value.trim();if(!text)return;
-  $('chatText').value='';pushMessage({from:'me',text,at:Date.now()});
+$("chatSend").onclick = () => {
+  const v = $("chatInput").value.trim(); if(!v) return;
+  $("chatInput").value = "";
+  sendMessage(v);
+};
+$("chatInput").addEventListener("keydown", e => { if(e.key === "Enter") $("chatSend").click(); });
+
+function makeOffer(){
+  const v = prompt("Enter your offer amount (Rs):");
+  const amount = Number(v);
+  if(amount > 0) sendMessage("", "offer", amount);
 }
-function sendOffer(){
-  const amount=Number($('offerAmount').value);
-  if(!amount||amount<1){toast('Please enter your offer amount');return}
-  $('offerAmount').value='';pushMessage({from:'me',type:'offer',amount,at:Date.now()});
-  toast('Offer sent to seller 💰');
+function shareWhatsapp(){
+  const v = prompt("Enter your WhatsApp number to share:");
+  if(v && v.trim()) sendMessage("📱 My WhatsApp number: " + v.trim());
 }
-init();
+
+$("chatsBtn").onclick = () => {
+  if(!currentUser) return;
+  openModal("chatsModal");
+  $("chatsList").innerHTML = '<p class="sub">Loading chats...</p>';
+  db.collection("chats").where("participants","array-contains",currentUser.uid)
+    .onSnapshot(snap => {
+      if(snap.empty){ $("chatsList").innerHTML = '<p class="sub">No chats yet. Chat with a seller from any ad.</p>'; return; }
+      const chats = snap.docs.map(d=>({id:d.id,...d.data()}))
+        .sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));
+      $("chatsList").innerHTML = chats.map(c => {
+        const other = c.buyerUid === currentUser.uid ? c.sellerName : c.buyerName;
+        return `<div class="chat-list-item" onclick="closeModal('chatsModal');openChat('${c.id}','${esc(c.adTitle).replace(/'/g,"")}','${esc(other).replace(/'/g,"")}')">
+          <strong>${esc(c.adTitle)}</strong> · ${fmtPrice(c.adPrice)}<br>
+          <span class="meta">With ${esc(other)}${c.lastMessage ? " · " + esc(c.lastMessage) : ""}</span>
+        </div>`;
+      }).join("");
+    }, err => { $("chatsList").innerHTML = '<p class="sub">Could not load chats: ' + esc(err.message) + '</p>'; });
+};
+
+/* ---------- PWA Install ---------- */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferredPrompt = e;
+  $("installBar").style.display = "flex";
+});
+$("installBtn").onclick = async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $("installBar").style.display = "none";
+};
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+}
 </script>
 </body>
 </html>
