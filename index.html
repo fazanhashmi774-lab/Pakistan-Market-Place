@@ -124,6 +124,27 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .install-bar{display:none;background:var(--dark);color:#fff;padding:12px 16px;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;font-weight:700}
 .install-bar button{border:0;background:var(--gold);border-radius:999px;padding:9px 18px;font-weight:900}
+.quick-links{display:flex;gap:8px;flex-wrap:wrap}
+.quick-links button{border:0;background:var(--dark);color:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
+.cat-section{margin-top:36px}
+.cat-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cat-section-head h2{font-size:clamp(20px,3vw,28px)}
+.view-more{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;color:var(--green)}
+.specs{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.spec-grid div{background:#eef4ef;border-radius:12px;padding:12px;text-align:center}
+.spec-grid b{display:block;color:var(--green);font-size:15px}
+.app-box{margin-top:40px;background:linear-gradient(135deg,#032e1c,#046a38);color:#fff;border-radius:26px;padding:34px 24px;text-align:center}
+.app-box h2{font-size:clamp(24px,4vw,36px);margin-bottom:10px}
+.app-box p{color:#dff2e5;max-width:620px;margin:0 auto 20px;line-height:1.6}
+.apk-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00;border-radius:999px;padding:15px 30px;font-weight:900;text-decoration:none;font-size:17px}
+.big-footer{background:var(--dark);color:#cfe6d8;margin-top:0}
+.footer-grid{max-width:1200px;margin:auto;padding:44px 16px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;text-align:left}
+.footer-grid h4{color:#fff;margin-bottom:14px;font-size:16px}
+.footer-grid button,.footer-grid a{display:block;background:none;border:0;color:#cfe6d8;padding:5px 0;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.footer-grid button:hover,.footer-grid a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);text-align:center;padding:20px 16px;font-size:14px}
+#backTop{position:fixed;right:18px;bottom:22px;width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:150}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2013248348448012" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-2013248348448012">
@@ -134,6 +155,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   <div class="nav">
     <div class="logo"><div class="logo-mark">PM</div><div>Pakistan <span>Marketplace</span></div></div>
     <div class="nav-search"><input id="searchInput" list="searchSuggestions" placeholder="Search mobiles, cars, bikes..."><datalist id="searchSuggestions"></datalist><button id="searchBtn">Search</button></div>
+    <div class="quick-links"><button onclick="selectCat('Cars')">🚗 Motors</button><button onclick="selectCat('Property for Sale')">🏠 Property</button></div>
     <button class="nav-btn" id="chatsBtn" style="display:none">💬 Chats</button>
     <span id="authArea"></span>
     <button class="sell-btn" id="sellBtn">+ Sell</button>
@@ -170,6 +192,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   </div>
   <div id="adsGrid" class="grid"></div>
   <div id="emptyState" class="empty" style="display:none"><div class="big">🛍️</div><h3>No ads yet</h3><p>Be the first seller in Pakistan Marketplace. Post your ad for free.</p></div>
+  <div id="catSections"></div>
   <section class="info-box">
     <h2>🛡️ Safety Tips — Buy &amp; Sell Safely</h2>
     <div class="info-grid">
@@ -188,6 +211,22 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
     <details><summary>How do I edit or delete my ad?</summary><p>Sign in, go to <strong>My Ads</strong>, and use Edit, Mark Sold or Delete on your ad.</p></details>
     <details><summary>Who owns Pakistan Marketplace?</summary><p>Pakistan Marketplace is founded and owned by <strong>Faizan Hashmi</strong>, made for the people of Pakistan.</p></details>
   </section>
+  <section class="info-box">
+    <h2>🚚 Buy with Delivery — Safely</h2>
+    <div class="info-grid">
+      <div class="info-card"><b>📦 Check delivery option</b>Ads marked "Delivery Available" can be sent to your city. Confirm delivery charges with the seller in chat before ordering.</div>
+      <div class="info-card"><b>💵 Cash on Delivery first</b>Prefer Cash on Delivery. Check the parcel in front of the rider before paying whenever possible.</div>
+      <div class="info-card"><b>🧾 Keep proof</b>Keep chat messages, payment screenshots and courier tracking number until your item arrives safely.</div>
+      <div class="info-card"><b>🚫 No advance to strangers</b>Never send full advance payment to an unknown seller. Pakistan Marketplace does not hold your money.</div>
+    </div>
+  </section>
+  <section class="app-box">
+    <div style="font-size:44px">📱</div>
+    <h2>Get the Pakistan Marketplace App</h2>
+    <p>Buy and sell from your mobile, anywhere in Pakistan. The Android app is light, fast and free — made for the people of Pakistan by Faizan Hashmi.</p>
+    <a class="apk-btn" href="https://github.com/fazanhashmi774-lab/Pakistan-Market-Place/raw/main/Pakistan-Marketplace.apk">⬇️ Download Android App (APK)</a>
+    <p style="margin-top:14px;font-size:13px">Free download · No Play Store needed · Allow install from browser if your phone asks</p>
+  </section>
   <section class="featured-box">
     <div style="font-size:40px">⭐</div>
     <h2>Featured Ad — Sell Faster!</h2>
@@ -202,7 +241,30 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
     <p>This website belongs solely to Faizan Hashmi and is run by him — built for the people of Pakistan so anyone can buy and sell from their mobile, without depending on anyone.</p>
   </section>
 </main>
-<footer>© 2026 <strong>Pakistan Marketplace</strong> — Made in Pakistan 🇵🇰 · Owner: <strong>Faizan Hashmi</strong></footer>
+<footer class="big-footer">
+  <div class="footer-grid">
+    <div><h4>Popular Categories</h4><div id="footerCats"></div></div>
+    <div><h4>Trending Searches</h4>
+      <button onclick="trendSearch('iPhone')">iPhone</button><button onclick="trendSearch('Samsung')">Samsung Mobile</button>
+      <button onclick="trendSearch('Honda')">Honda Car</button><button onclick="trendSearch('Suzuki')">Suzuki</button>
+      <button onclick="trendSearch('Bike')">Bike</button><button onclick="trendSearch('House')">House for Sale</button>
+      <button onclick="trendSearch('Job')">Jobs in Pakistan</button><button onclick="trendSearch('Laptop')">Laptop</button></div>
+    <div><h4>Pakistan Marketplace</h4>
+      <button onclick="showInfo('about')">About Us</button>
+      <button onclick="document.querySelector('.faq').scrollIntoView({behavior:'smooth'})">Help &amp; FAQ</button>
+      <button onclick="showInfo('terms')">Terms of Use</button>
+      <button onclick="showInfo('privacy')">Privacy Policy</button>
+      <button onclick="showInfo('safety')">Safety Tips</button></div>
+    <div><h4>Get the App</h4>
+      <a href="https://github.com/fazanhashmi774-lab/Pakistan-Market-Place/raw/main/Pakistan-Marketplace.apk">⬇️ Download Android App</a>
+      <button onclick="openSell()">+ Post a Free Ad</button>
+      <button onclick="selectCat('Property for Rent')">Houses for Rent</button>
+      <button onclick="selectCat('Cars')">Cars for Sale</button></div>
+  </div>
+  <div class="footer-bottom">© 2026 <strong>Pakistan Marketplace</strong> — Made in Pakistan 🇵🇰 · Founder &amp; Owner: <strong>Faizan Hashmi</strong></div>
+</footer>
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<div class="modal-bg" id="infoModal"><div class="modal"><button class="close-x" onclick="closeModal('infoModal')">✕</button><div id="infoContent"></div></div></div>
 
 <!-- Auth Modal -->
 <div class="modal-bg" id="authModal"><div class="modal">
@@ -236,6 +298,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
     <div class="field"><label>Price Type</label><select id="adNegotiable"><option value="negotiable">Negotiable</option><option value="fixed">Fixed Price</option></select></div>
     <div class="field"><label>Delivery</label><select id="adDelivery"><option value="pickup">Pickup Only</option><option value="delivery">Delivery Available</option><option value="both">Pickup + Delivery</option></select></div>
   </div>
+  <div id="specWrap"></div>
   <div class="field"><label>WhatsApp Number (optional)</label><input id="adWhatsapp" placeholder="e.g. 03001234567"></div>
   <div class="field"><label>Description</label><textarea id="adDesc" placeholder="Write details about your item..."></textarea></div>
   <div class="field"><label>Photo</label><input id="adPhoto" type="file" accept="image/*"><div id="photoPreview" style="margin-top:8px"></div></div>
@@ -283,8 +346,8 @@ firebase.initializeApp({
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const CATEGORIES = ["Mobiles","Cars","Bikes","Property","Electronics","Fashion","Furniture","Jobs","Animals","Services","Kids","Other"];
-const CAT_ICONS = {Mobiles:"📱",Cars:"🚗",Bikes:"🏍️",Property:"🏠",Electronics:"💻",Fashion:"👕",Furniture:"🛋️",Jobs:"💼",Animals:"🐐",Services:"🔧",Kids:"🧸",Other:"📦"};
+const CATEGORIES = ["Mobiles","Cars","Bikes","Property for Sale","Property for Rent","Electronics","Fashion","Furniture","Jobs","Animals","Services","Kids","Business & Agriculture","Books, Sports & Hobbies","Other"];
+const CAT_ICONS = {Mobiles:"📱",Cars:"🚗",Bikes:"🏍️",Property:"🏠","Property for Sale":"🏠","Property for Rent":"🔑",Electronics:"💻",Fashion:"👕",Furniture:"🛋️",Jobs:"💼",Animals:"🐐",Services:"🔧",Kids:"🧸","Business & Agriculture":"🏭","Books, Sports & Hobbies":"📚",Other:"📦"};
 const CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Gujranwala","Sialkot","Bahawalpur","Sargodha","Sukkur","Larkana","Mardan","Abbottabad","Gujrat","Jhelum","Sahiwal","Okara","Kasur","Rahim Yar Khan","Dera Ghazi Khan","Mirpur","Muzaffarabad","Gilgit","Skardu","Other"];
 
 let currentUser = null;
@@ -311,6 +374,25 @@ $("cityFilter").innerHTML = '<option value="">All Cities</option>' + CITIES.map(
 $("adCity").innerHTML = CITIES.map(c=>`<option>${c}</option>`).join("");
 $("adCategory").innerHTML = CATEGORIES.map(c=>`<option>${c}</option>`).join("");
 $("catChips").innerHTML = `<button class="chip active" data-cat="">All</button>` + CATEGORIES.map(c=>`<button class="chip" data-cat="${c}">${CAT_ICONS[c]} ${c}</button>`).join("");
+$("footerCats").innerHTML = CATEGORIES.slice(0,10).map(c=>`<button onclick="selectCat('${c}')">${CAT_ICONS[c]} ${c}</button>`).join("");
+function selectCat(c){
+  activeCat=c; activeTab="all";
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab==="all"));
+  document.querySelectorAll("#catChips .chip").forEach(x=>x.classList.toggle("active",x.dataset.cat===c));
+  renderAds(); document.getElementById("adsSection").scrollIntoView({behavior:"smooth"});
+}
+function trendSearch(q){ $("searchInput").value=q; activeCat=""; renderAds(); document.getElementById("adsSection").scrollIntoView({behavior:"smooth"}); }
+function showInfo(kind){
+  const pages={
+    about:`<h2>About Pakistan Marketplace</h2><p class="sub" style="line-height:1.7">Pakistan Marketplace is founded and owned by <strong>Faizan Hashmi</strong>. It is made for the people of Pakistan so anyone can buy and sell mobiles, cars, bikes, property, electronics and more from their mobile — free ad posting, in-website chat and offers, with real people and real ads. No demo listings.</p>`,
+    terms:`<h2>Terms of Use</h2><p class="sub" style="line-height:1.7">By using Pakistan Marketplace (Owner: <strong>Faizan Hashmi</strong>) you agree: post only real, legal items you own; write honest title, price and condition; do not post fake, stolen or prohibited items; deals are between buyer and seller — Pakistan Marketplace does not hold money or guarantee any deal. Meet safely, check the item before paying, and never pay in advance to strangers. Featured Ads (Rs 299 / 7 days via Easypaisa) are confirmed after payment verification by the owner. We may remove ads that break these rules.</p>`,
+    privacy:`<h2>Privacy Policy</h2><p class="sub" style="line-height:1.7">Pakistan Marketplace (Owner: <strong>Faizan Hashmi</strong>) collects your name, email and ad details only to run your account, ads and chats. Passwords are handled securely by Google Firebase Authentication and are never visible to us. Your ads and display name are public; your password is never shared. This site may show Google AdSense ads, which use cookies to show relevant ads — you can control ad personalization in your Google account settings. We do not sell your personal data.</p>`,
+    safety:`<h2>Safety Tips</h2><p class="sub" style="line-height:1.7">Meet in a public place in daylight. Check the item and documents before paying. Prefer Cash on Delivery for delivery orders. Never send advance payment, OTP codes or bank details to strangers.</p>`
+  };
+  $("infoContent").innerHTML = pages[kind] || pages.about;
+  openModal("infoModal");
+}
+window.addEventListener("scroll",()=>{ $("backTop").style.display = window.scrollY>600 ? "block" : "none"; });
 document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
   document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
   ch.classList.add("active"); activeCat = ch.dataset.cat; renderAds();
@@ -437,6 +519,19 @@ function renderRecent(){
   $("recentWrap").style.display = items.length ? "block" : "none";
   $("recentChips").innerHTML = items.map(a=>`<button class="chip" onclick="openDetail('${a.id}')">${CAT_ICONS[a.category]||"📦"} ${esc(a.title.slice(0,28))} · ${fmtPrice(a.price)}</button>`).join("");
 }
+function specText(a){
+  if(!a.specs) return "";
+  return Object.entries(a.specs).filter(([k,v])=>v).map(([k,v])=>esc(k)+": "+esc(v)).join(" · ");
+}
+function renderCatSections(){
+  const secs=[["Mobiles","📱 Mobile Phones"],["Cars","🚗 Cars"],["Bikes","🏍️ Bikes & Motorcycles"],["Property for Sale","🏠 Houses & Property for Sale"],["Property for Rent","🔑 Property for Rent"],["Jobs","💼 Jobs"],["Electronics","💻 Electronics"]];
+  $("catSections").innerHTML = secs.map(([cat,label])=>{
+    const items=allAds.filter(a=>(a.category===cat || (cat.startsWith("Property")&&a.category==="Property")) && a.status!=="sold").slice(0,4);
+    if(!items.length) return "";
+    return `<section class="cat-section"><div class="cat-section-head"><h2>${label}</h2><button class="view-more" onclick="selectCat('${cat}')">View More →</button></div>
+    <div class="grid">${items.map(a=>`<div class="card"><div class="card-img">${a.photo?`<img src="${a.photo}" alt="">`:(CAT_ICONS[a.category]||"📦")}</div><div class="card-body"><div class="price">${fmtPrice(a.price)}</div><h3>${esc(a.title)}</h3><div class="meta">📍 ${esc(a.city)}${timeAgo(a.createdAt)?" · 🕐 "+timeAgo(a.createdAt):""}</div>${specText(a)?`<div class="specs">${specText(a)}</div>`:""}<div class="card-btns"><button class="small-btn primary" onclick="openDetail('${a.id}')">View Ad</button></div></div></div>`).join("")}</div></section>`;
+  }).join("");
+}
 function renderAds(){
   const q = $("searchInput").value.trim().toLowerCase();
   const city = $("cityFilter").value;
@@ -445,7 +540,7 @@ function renderAds(){
   const sort = $("sortFilter").value;
   const cond = $("conditionFilter").value;
   let ads = allAds.filter(a =>
-    (!activeCat || a.category === activeCat) &&
+    (!activeCat || a.category === activeCat || (activeCat.startsWith("Property") && a.category === "Property")) &&
     (!city || a.city === city) &&
     (!cond || (a.condition || "Used") === cond) &&
     Number(a.price) >= min && Number(a.price) <= max &&
@@ -460,6 +555,7 @@ function renderAds(){
   $("resultsCount").textContent = ads.length + (ads.length===1 ? " ad found" : " ads found");
   $("searchSuggestions").innerHTML = [...new Set([...CATEGORIES, ...allAds.map(a=>a.title)])].slice(0,40).map(t=>`<option value="${esc(t)}">`).join("");
   renderRecent();
+  renderCatSections();
   $("emptyState").style.display = ads.length ? "none" : "block";
   if(!ads.length && activeTab === "mine" && !currentUser){
     $("emptyState").innerHTML = `<div class="big">🔐</div><h3>Sign in to see your ads</h3><p>Create a free account to post and manage your ads.</p>`;
@@ -477,7 +573,7 @@ function renderAds(){
       <div class="card-body">
         <div class="price">${fmtPrice(a.price)}${a.negotiable==="fixed" ? '<span class="neg-tag">Fixed</span>' : '<span class="neg-tag">Negotiable</span>'}</div>
         <h3>${esc(a.title)}</h3>
-        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}${timeAgo(a.createdAt) ? " · 🕐 " + timeAgo(a.createdAt) : ""}</div>
+        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}${timeAgo(a.createdAt) ? " · 🕐 " + timeAgo(a.createdAt) : ""}</div>${specText(a) ? `<div class="specs">${specText(a)}</div>` : ""}
         <div class="card-btns">
           <button class="small-btn primary" onclick="openDetail('${a.id}')">View Ad</button>
           <button class="small-btn" onclick="shareAd('${a.id}')">🔗 Share</button>
@@ -504,6 +600,25 @@ function toggleFav(id){
   renderAds();
 }
 
+/* ---------- Category spec fields ---------- */
+const SPEC_FIELDS = {
+  "Cars":[["Year","e.g. 2019"],["KM Driven","e.g. 85,000 km"],["Fuel","Petrol / Diesel / Hybrid"]],
+  "Bikes":[["Year","e.g. 2022"],["KM Driven","e.g. 12,000 km"],["Engine","e.g. 125cc"]],
+  "Property for Sale":[["Bedrooms","e.g. 3"],["Bathrooms","e.g. 2"],["Area","e.g. 5 Marla"]],
+  "Property for Rent":[["Bedrooms","e.g. 3"],["Bathrooms","e.g. 2"],["Area","e.g. 10 Marla"]],
+  "Mobiles":[["Brand","e.g. Samsung"],["Storage","e.g. 128GB"],["PTA Approved","Yes / No"]]
+};
+function updateSpecFields(values){
+  const fields = SPEC_FIELDS[$("adCategory").value] || [];
+  $("specWrap").innerHTML = fields.length ? `<div class="form-row">${fields.map(([label,ph],i)=>`<div class="field"><label>${label}</label><input id="spec${i}" data-label="${label}" placeholder="${ph}" value="${esc((values||{})[label]||"")}"></div>`).join("")}</div>` : "";
+}
+$("adCategory").addEventListener("change",()=>updateSpecFields());
+function collectSpecs(){
+  const specs={};
+  document.querySelectorAll("#specWrap input").forEach(inp=>{ if(inp.value.trim()) specs[inp.dataset.label]=inp.value.trim(); });
+  return specs;
+}
+
 /* ---------- Post / Edit Ad ---------- */
 function openSell(){
   if(!currentUser){ toast("Please sign in first to post an ad."); openAuth("signup"); return; }
@@ -511,7 +626,7 @@ function openSell(){
   $("sellTitle").textContent = "Post a Free Ad";
   $("adSubmit").textContent = "Publish Ad";
   ["adTitle","adPrice","adWhatsapp","adDesc"].forEach(id=>$(id).value="");
-  $("adNegotiable").value="negotiable"; $("adDelivery").value="pickup";
+  $("adNegotiable").value="negotiable"; $("adDelivery").value="pickup"; updateSpecFields();
   $("adPhoto").value = ""; $("photoPreview").innerHTML = "";
   $("sellError").style.display = "none";
   openModal("sellModal");
@@ -528,6 +643,7 @@ function openEdit(id){
   $("adCondition").value = a.condition || "Used";
   $("adNegotiable").value = a.negotiable || "negotiable";
   $("adDelivery").value = a.delivery || "pickup";
+  updateSpecFields(a.specs || {});
   $("adWhatsapp").value = a.whatsapp || "";
   $("adDesc").value = a.description || "";
   $("photoPreview").innerHTML = photoData ? `<img src="${photoData}" style="width:120px;border-radius:12px">` : "";
@@ -564,6 +680,7 @@ $("adSubmit").onclick = async () => {
     condition: $("adCondition").value,
     negotiable: $("adNegotiable").value,
     delivery: $("adDelivery").value,
+    specs: collectSpecs(),
     whatsapp: $("adWhatsapp").value.trim(),
     description: $("adDesc").value.trim(),
     photo: photoData || "",
@@ -616,6 +733,7 @@ function openDetail(id){
     <div class="price" style="font-size:26px">${fmtPrice(a.price)} ${a.status==="sold" ? '<span class="sold-tag" style="position:static">SOLD</span>' : ""}</div>
     <h2 style="margin:6px 0">${esc(a.title)}</h2>
     <p class="sub">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")} · ${a.negotiable==="fixed" ? "Fixed Price" : "Negotiable"}<br>${deliveryText}${timeAgo(a.createdAt) ? " · 🕐 Posted " + timeAgo(a.createdAt) : ""}<br>Seller: <strong>${esc(a.sellerName || "Seller")}</strong></p>
+    ${a.specs && Object.keys(a.specs).length ? `<div class="spec-grid">${Object.entries(a.specs).filter(([k,v])=>v).map(([k,v])=>`<div><b>${esc(v)}</b>${esc(k)}</div>`).join("")}</div>` : ""}
     <p style="line-height:1.6;margin-bottom:16px">${esc(a.description || "No description provided.")}</p>
     ${mine ? `<button class="btn-full" onclick="closeModal('detailModal');openEdit('${a.id}')">Edit My Ad</button>`
            : `<button class="btn-full" onclick="closeModal('detailModal');startChat('${a.id}')">💬 Chat with Seller</button>
