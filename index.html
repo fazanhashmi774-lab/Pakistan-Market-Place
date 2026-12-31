@@ -60,6 +60,9 @@ main{max-width:1200px;margin:auto;padding:24px 16px 60px}
 .card-img{height:170px;background:linear-gradient(135deg,#dcefe2,#f7ecd0);display:grid;place-items:center;font-size:52px;position:relative}
 .card-img img{width:100%;height:100%;object-fit:cover}
 .sold-tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.feat-tag{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.featured-box{margin-top:40px;background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid var(--gold);border-radius:26px;padding:32px 24px;text-align:center}
+.featured-box h2{font-size:clamp(24px,4vw,36px);margin:8px 0}.featured-box .price-big{font-size:34px;font-weight:900;color:var(--green)}
 .fav{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.92);width:36px;height:36px;border-radius:50%;font-size:17px}
 .card-body{padding:14px}
 .price{font-size:20px;font-weight:900;color:var(--green)}
@@ -149,6 +152,13 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   </div>
   <div id="adsGrid" class="grid"></div>
   <div id="emptyState" class="empty" style="display:none"><div class="big">🛍️</div><h3>No ads yet</h3><p>Be the first seller in Pakistan Marketplace. Post your ad for free.</p></div>
+  <section class="featured-box">
+    <div style="font-size:40px">⭐</div>
+    <h2>Featured Ad — Sell Faster!</h2>
+    <p>Your ad stays at the <strong>top of the list</strong> with a golden Featured badge, so more buyers see it first.</p>
+    <p class="price-big">Rs 299 <span style="font-size:16px;color:var(--muted)">/ 7 days</span></p>
+    <p style="color:var(--muted)">Post your free ad, then tap <strong>⭐ Feature — Rs 299</strong> on your ad and send the request. Payment by JazzCash / Easypaisa to the owner, Faizan Hashmi.</p>
+  </section>
   <section class="owner">
     <div class="monogram">FH</div>
     <div class="role">FOUNDER &amp; OWNER</div>
@@ -355,6 +365,7 @@ function renderAds(){
   if(activeTab === "mine") ads = currentUser ? ads.filter(a => a.sellerUid === currentUser.uid) : [];
   if(sort === "low") ads.sort((a,b)=>a.price-b.price);
   if(sort === "high") ads.sort((a,b)=>b.price-a.price);
+  ads.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
 
   $("emptyState").style.display = ads.length ? "none" : "block";
   if(!ads.length && activeTab === "mine" && !currentUser){
@@ -367,7 +378,7 @@ function renderAds(){
     const fav = favorites.includes(a.id);
     return `<div class="card">
       <div class="card-img">${a.photo ? `<img src="${a.photo}" alt="">` : (CAT_ICONS[a.category] || "📦")}
-        ${a.status === "sold" ? '<span class="sold-tag">SOLD</span>' : ""}
+        ${a.featured ? '<span class="feat-tag">⭐ FEATURED</span>' : (a.status === "sold" ? '<span class="sold-tag">SOLD</span>' : "")}
         <button class="fav" onclick="toggleFav('${a.id}')">${fav ? "♥" : "♡"}</button>
       </div>
       <div class="card-body">
@@ -378,12 +389,20 @@ function renderAds(){
           <button class="small-btn primary" onclick="openDetail('${a.id}')">View Ad</button>
           ${mine ? `<button class="small-btn" onclick="openEdit('${a.id}')">Edit</button>
                     <button class="small-btn" onclick="toggleSold('${a.id}')">${a.status === "sold" ? "Mark Active" : "Mark Sold"}</button>
-                    <button class="small-btn danger" onclick="deleteAd('${a.id}')">Delete</button>`
+                    <button class="small-btn danger" onclick="deleteAd('${a.id}')">Delete</button>
+                    ${a.featured ? "" : `<button class="small-btn" style="background:var(--gold);font-weight:900" onclick="requestFeatured('${a.id}')">⭐ Feature — Rs 299</button>`}`
                  : `<button class="small-btn" onclick="startChat('${a.id}')">💬 Chat</button>`}
         </div>
       </div>
     </div>`;
   }).join("");
+}
+async function requestFeatured(id){
+  const a = allAds.find(x=>x.id===id); if(!a || !currentUser) return;
+  try{
+    await db.collection("featuredRequests").add({adId:id,adTitle:a.title,sellerUid:currentUser.uid,sellerName:a.sellerName||"",amount:299,days:7,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    toast("Featured request sent! Owner Faizan Hashmi will confirm JazzCash/Easypaisa payment (Rs 299) and feature your ad for 7 days.");
+  }catch(e){ console.error(e); toast("Request could not be sent. Please try again."); }
 }
 function toggleFav(id){
   favorites = favorites.includes(id) ? favorites.filter(f=>f!==id) : [...favorites, id];
