@@ -157,7 +157,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
     <h2>Featured Ad — Sell Faster!</h2>
     <p>Your ad stays at the <strong>top of the list</strong> with a golden Featured badge, so more buyers see it first.</p>
     <p class="price-big">Rs 299 <span style="font-size:16px;color:var(--muted)">/ 7 days</span></p>
-    <p style="color:var(--muted)">Post your free ad, then tap <strong>⭐ Feature — Rs 299</strong> on your ad and send the request. Payment by JazzCash / Easypaisa to the owner, Faizan Hashmi.</p>
+    <p style="color:var(--muted)">Post your free ad, then tap <strong>⭐ Feature — Rs 299</strong> on your ad and send the request. Payment by <strong>Easypaisa: 03129457434</strong> (Faizan Hashmi). Send Rs 299 and your ad will be featured for 7 days.</p>
   </section>
   <section class="owner">
     <div class="monogram">FH</div>
@@ -401,7 +401,7 @@ async function requestFeatured(id){
   const a = allAds.find(x=>x.id===id); if(!a || !currentUser) return;
   try{
     await db.collection("featuredRequests").add({adId:id,adTitle:a.title,sellerUid:currentUser.uid,sellerName:a.sellerName||"",amount:299,days:7,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    toast("Featured request sent! Owner Faizan Hashmi will confirm JazzCash/Easypaisa payment (Rs 299) and feature your ad for 7 days.");
+    toast("Featured request sent! Send Rs 299 to Easypaisa 03129457434 (Faizan Hashmi). After payment confirmation your ad will be featured for 7 days.");
   }catch(e){ console.error(e); toast("Request could not be sent. Please try again."); }
 }
 function toggleFav(id){

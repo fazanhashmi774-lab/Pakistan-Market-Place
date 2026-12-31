@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pakistan-marketplace-v4';
+const CACHE_NAME = 'pakistan-marketplace-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
