@@ -144,6 +144,21 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
 .footer-grid button,.footer-grid a{display:block;background:none;border:0;color:#cfe6d8;padding:5px 0;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
 .footer-grid button:hover,.footer-grid a:hover{color:var(--gold)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.15);text-align:center;padding:20px 16px;font-size:14px}
+body.dark{--bg:#0c1712;--card:#15241c;--text:#e8f3ec;--muted:#9db8a9;--line:#274034}
+body.dark header{background:rgba(12,23,18,.97)}
+body.dark .chip,body.dark .tab,body.dark .small-btn,body.dark .nav-btn,body.dark .filters select,body.dark .filters input,body.dark .empty,body.dark .info-box,body.dark .modal,body.dark .chat-list-item,body.dark .view-more{background:var(--card);color:var(--text)}
+body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .chat-input-row input{background:#0f1e16;color:var(--text)}
+body.dark .nav-search{background:#15241c}
+body.dark .msg.them,body.dark .spec-grid div,body.dark .close-x{background:#1d3327;color:var(--text)}
+body.dark .featured-box{background:linear-gradient(135deg,#2a2410,#15241c)}
+.price-short{font-size:13px;color:var(--muted);font-weight:700}
+.verified{color:#0a8a4c;font-weight:900}
+.subchips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px}
+.subchip{border:1px dashed var(--green);background:transparent;color:var(--green);border-radius:999px;padding:7px 14px;font-weight:800;white-space:nowrap}
+.subchip.active{background:var(--green);color:#fff}
+.saved-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.emi-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.emi-box .form-row{margin-top:10px}
 #backTop{position:fixed;right:18px;bottom:22px;width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:150}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2013248348448012" crossorigin="anonymous"></script>
@@ -155,7 +170,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   <div class="nav">
     <div class="logo"><div class="logo-mark">PM</div><div>Pakistan <span>Marketplace</span></div></div>
     <div class="nav-search"><input id="searchInput" list="searchSuggestions" placeholder="Search mobiles, cars, bikes..."><datalist id="searchSuggestions"></datalist><button id="searchBtn">Search</button></div>
-    <div class="quick-links"><button onclick="selectCat('Cars')">🚗 Motors</button><button onclick="selectCat('Property for Sale')">🏠 Property</button></div>
+    <button class="nav-btn" id="darkBtn" onclick="toggleDark()" title="Dark mode">🌙</button><button class="nav-btn" onclick="toggleUrdu()" title="Urdu / English">اردو</button><div class="quick-links"><button onclick="selectCat('Cars')">🚗 Motors</button><button onclick="selectCat('Property for Sale')">🏠 Property</button></div>
     <button class="nav-btn" id="chatsBtn" style="display:none">💬 Chats</button>
     <span id="authArea"></span>
     <button class="sell-btn" id="sellBtn">+ Sell</button>
@@ -175,13 +190,17 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
 </section>
 <main id="adsSection">
   <div class="chips" id="catChips"></div>
+  <div class="subchips" id="subChips"></div>
+  <div class="saved-row" id="savedRow"></div>
   <div class="filters">
     <select id="cityFilter"><option value="">All Cities</option></select>
     <input id="minPrice" type="number" placeholder="Min price (Rs)">
     <input id="maxPrice" type="number" placeholder="Max price (Rs)">
     <select id="conditionFilter"><option value="">Any Condition</option><option>New</option><option>Like New</option><option>Used</option></select>
+    <input id="areaFilter" placeholder="Area / Mohalla (e.g. DHA)">
     <select id="sortFilter"><option value="new">Newest first</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
     <button class="nav-btn" onclick="clearFilters()">Clear Filters</button>
+    <button class="nav-btn" onclick="saveSearch()">🔔 Save Search</button>
   </div>
   <div class="results-count" id="resultsCount"></div>
   <div id="recentWrap" style="display:none;margin-bottom:18px"><h3 style="margin-bottom:10px">👀 Recently Viewed</h3><div class="chips" id="recentChips"></div></div>
@@ -299,6 +318,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
     <div class="field"><label>Delivery</label><select id="adDelivery"><option value="pickup">Pickup Only</option><option value="delivery">Delivery Available</option><option value="both">Pickup + Delivery</option></select></div>
   </div>
   <div id="specWrap"></div>
+  <div class="field"><label>Area / Mohalla (optional)</label><input id="adArea" placeholder="e.g. DHA Phase 5, Gulberg, Saddar"></div>
   <div class="field"><label>WhatsApp Number (optional)</label><input id="adWhatsapp" placeholder="e.g. 03001234567"></div>
   <div class="field"><label>Description</label><textarea id="adDesc" placeholder="Write details about your item..."></textarea></div>
   <div class="field"><label>Photo</label><input id="adPhoto" type="file" accept="image/*"><div id="photoPreview" style="margin-top:8px"></div></div>
@@ -324,6 +344,13 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   <div class="quick-row">
     <button class="small-btn" onclick="makeOffer()">💰 Make Offer</button>
     <button class="small-btn" onclick="shareWhatsapp()">📱 Share My WhatsApp</button>
+  </div>
+  <div class="quick-row" id="quickReplies">
+    <button class="small-btn" onclick="quickReply(this)">Kya ye available hai?</button>
+    <button class="small-btn" onclick="quickReply(this)">Aakhri qeemat kya hai?</button>
+    <button class="small-btn" onclick="quickReply(this)">Condition kaisi hai?</button>
+    <button class="small-btn" onclick="quickReply(this)">Delivery ho sakti hai?</button>
+    <button class="small-btn" onclick="quickReply(this)">Milne ki jagah aur waqt bata dein</button>
   </div>
   <div class="chat-box" id="chatBox"></div>
   <div class="chat-input-row"><input id="chatInput" placeholder="Write a message..."><button id="chatSend">Send</button></div>
@@ -353,6 +380,7 @@ const CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan
 let currentUser = null;
 let allAds = [];
 let activeCat = "";
+let activeSub = "";
 let activeTab = "all";
 let editingAdId = null;
 let photoData = "";
@@ -364,6 +392,11 @@ let favorites = JSON.parse(localStorage.getItem("pm_favorites") || "[]");
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtPrice = n => "Rs " + Number(n || 0).toLocaleString("en-PK");
+function priceShort(n){ n=Number(n||0); if(n>=10000000) return "Rs " + (n/10000000).toFixed(2) + " Crore"; if(n>=100000) return "Rs " + (n/100000).toFixed(2) + " Lac"; if(n>=1000) return "Rs " + (n/1000).toFixed(1) + " Hazaar"; return ""; }
+function sellerAdCount(uid){ return allAds.filter(a=>a.sellerUid===uid).length; }
+function verifiedBadge(a){ return sellerAdCount(a.sellerUid)>=3 ? ' <span class="verified" title="Trusted seller with 3+ ads">✔ Verified Seller</span>' : ""; }
+function adViews(a){ let local=0; try{ local=(JSON.parse(localStorage.getItem("pm_views")||"{}")[a.id])||0; }catch(e){} return Math.max(Number(a.views||0), local); }
+function expiryInfo(a){ if(!a.createdAt) return ""; const t=a.createdAt.toDate?a.createdAt.toDate().getTime():new Date(a.createdAt).getTime(); const days=Math.floor((Date.now()-t)/86400000); const left=30-days; return left>0 ? "⏳ Ad expires in "+left+" days" : "⏳ Ad expired — renew karein"; }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3200); }
 function openModal(id){ $(id).classList.add("open"); }
 function closeModal(id){ $(id).classList.remove("open"); }
@@ -376,11 +409,17 @@ $("adCategory").innerHTML = CATEGORIES.map(c=>`<option>${c}</option>`).join("");
 $("catChips").innerHTML = `<button class="chip active" data-cat="">All</button>` + CATEGORIES.map(c=>`<button class="chip" data-cat="${c}">${CAT_ICONS[c]} ${c}</button>`).join("");
 $("footerCats").innerHTML = CATEGORIES.slice(0,10).map(c=>`<button onclick="selectCat('${c}')">${CAT_ICONS[c]} ${c}</button>`).join("");
 function selectCat(c){
-  activeCat=c; activeTab="all";
+  activeCat=c; activeSub=""; activeTab="all";
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab==="all"));
   document.querySelectorAll("#catChips .chip").forEach(x=>x.classList.toggle("active",x.dataset.cat===c));
   renderAds(); document.getElementById("adsSection").scrollIntoView({behavior:"smooth"});
 }
+const SUBCATS={"Mobiles":["iPhone","Samsung","Xiaomi","Oppo","Vivo","Infinix","Tecno","Realme"],"Cars":["Toyota","Honda","Suzuki","KIA","Hyundai","Daihatsu"],"Bikes":["Honda","Yamaha","Suzuki","United","Road Prince"],"Electronics":["Laptop","TV","AC","Fridge","Generator","Camera"],"Property for Sale":["House","Plot","Flat","Shop"],"Property for Rent":["House","Flat","Room","Shop","Office"],"Fashion":["Men","Women","Shoes","Watch"],"Animals":["Goat","Cow","Birds","Dog","Cat"],"Jobs":["Driver","Sales","Office","Teacher","Part Time"]};
+function renderSubChips(){
+  const subs=SUBCATS[activeCat]||[];
+  $("subChips").innerHTML = subs.length ? subs.map(x=>`<button class="subchip ${activeSub===x?"active":""}" onclick="selectSub('${x}')">${x}</button>`).join("") : "";
+}
+function selectSub(x){ activeSub = activeSub===x ? "" : x; renderAds(); }
 function trendSearch(q){ $("searchInput").value=q; activeCat=""; renderAds(); document.getElementById("adsSection").scrollIntoView({behavior:"smooth"}); }
 function showInfo(kind){
   const pages={
@@ -395,15 +434,46 @@ function showInfo(kind){
 window.addEventListener("scroll",()=>{ $("backTop").style.display = window.scrollY>600 ? "block" : "none"; });
 document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
   document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
-  ch.classList.add("active"); activeCat = ch.dataset.cat; renderAds();
+  ch.classList.add("active"); activeCat = ch.dataset.cat; activeSub=""; renderAds();
 });
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   t.classList.add("active"); activeTab = t.dataset.tab; renderAds();
 });
-["searchInput","cityFilter","minPrice","maxPrice","sortFilter","conditionFilter"].forEach(id=>$(id).addEventListener("input",renderAds));
+["searchInput","cityFilter","minPrice","maxPrice","sortFilter","conditionFilter","areaFilter"].forEach(id=>$(id).addEventListener("input",renderAds));
 $("searchBtn").onclick = renderAds;
 $("searchInput").addEventListener("keydown",e=>{ if(e.key==="Enter") renderAds(); });
+
+/* ---------- Dark mode, Urdu toggle, Saved searches ---------- */
+function toggleDark(){ document.body.classList.toggle("dark"); localStorage.setItem("pm_dark", document.body.classList.contains("dark")?"1":""); $("darkBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"; }
+if(localStorage.getItem("pm_dark")){ document.body.classList.add("dark"); setTimeout(()=>{ const b=$("darkBtn"); if(b) b.textContent="☀️"; },0); }
+let urduMode=false;
+const URDU_TEXT=[[".hero h1","Pakistan mein kahin bhi,<br><em>kharidein aur bechein.</em>"],[".hero p","Muft ad lagayein, website ke andar buyers aur sellers se chat karein, aur bharosay ke saath deal karein. Asli log, asli ads — koi demo nahi."],["#sellBtn","+ Bechna Hai"],["#searchBtn","Talash Karein"],[".hero-btns .btn-gold","Muft Ad Lagayein"],[".hero-btns .btn-ghost","Ads Dekhein"]];
+function toggleUrdu(){
+  urduMode=!urduMode;
+  URDU_TEXT.forEach(([sel,ur])=>{ const el=document.querySelector(sel); if(!el) return; if(!el.dataset.en) el.dataset.en=el.innerHTML; el.innerHTML=urduMode?ur:el.dataset.en; });
+  toast(urduMode?"Roman Urdu mode on ho gaya":"English mode on");
+}
+function savedSearches(){ try{ return JSON.parse(localStorage.getItem("pm_saved")||"[]"); }catch(e){ return []; } }
+function saveSearch(){
+  const q=$("searchInput").value.trim();
+  if(!q && !activeCat){ toast("Pehle kuch search karein ya category chunein, phir Save Search dabayein."); return; }
+  const list=savedSearches();
+  list.unshift({q,cat:activeCat,city:$("cityFilter").value,ts:Date.now()});
+  localStorage.setItem("pm_saved",JSON.stringify(list.slice(0,6)));
+  toast("🔔 Search save ho gayi! Naye ads aayenge to yahan badge dikhega.");
+  renderSaved();
+}
+function renderSaved(){
+  const list=savedSearches();
+  $("savedRow").innerHTML = list.length ? "<strong>🔔 Saved Searches:</strong> " + list.map((sv,i)=>{
+    const fresh=allAds.filter(a=>{ const t=a.createdAt?(a.createdAt.toDate?a.createdAt.toDate().getTime():0):0; return t>sv.ts && (!sv.cat||a.category===sv.cat) && (!sv.city||a.city===sv.city) && (!sv.q||(a.title+" "+a.description).toLowerCase().includes(sv.q.toLowerCase())); }).length;
+    return `<button class="chip" onclick="applySaved(${i})">${esc(sv.q||sv.cat)}${sv.city?" · "+esc(sv.city):""}${fresh?` <span class="neg-tag">${fresh} naye</span>`:""}</button><button class="chip" onclick="removeSaved(${i})" title="Remove">✕</button>`;
+  }).join("") : "";
+}
+function applySaved(i){ const sv=savedSearches()[i]; if(!sv) return; $("searchInput").value=sv.q||""; $("cityFilter").value=sv.city||""; activeCat=sv.cat||""; activeSub=""; document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.toggle("active",c.dataset.cat===activeCat)); renderAds(); }
+function removeSaved(i){ const list=savedSearches(); list.splice(i,1); localStorage.setItem("pm_saved",JSON.stringify(list)); renderSaved(); }
+function quickReply(btn){ sendMessage(btn.textContent.trim()); }
 
 /* ---------- Auth ---------- */
 let authMode = "signin";
@@ -485,9 +555,9 @@ function timeAgo(ts){
   return new Date(t).toLocaleDateString("en-GB");
 }
 function clearFilters(){
-  ["searchInput","minPrice","maxPrice"].forEach(id=>$(id).value="");
+  ["searchInput","minPrice","maxPrice","areaFilter"].forEach(id=>$(id).value="");
   $("cityFilter").value=""; $("conditionFilter").value=""; $("sortFilter").value="new";
-  activeCat=""; document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.toggle("active", !c.dataset.cat));
+  activeCat=""; activeSub=""; document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.toggle("active", !c.dataset.cat));
   renderAds();
 }
 function adLink(id){ return location.origin + location.pathname + "#ad-" + id; }
@@ -539,22 +609,26 @@ function renderAds(){
   const max = Number($("maxPrice").value) || Infinity;
   const sort = $("sortFilter").value;
   const cond = $("conditionFilter").value;
+  const areaQ = $("areaFilter").value.trim().toLowerCase();
   let ads = allAds.filter(a =>
     (!activeCat || a.category === activeCat || (activeCat.startsWith("Property") && a.category === "Property")) &&
     (!city || a.city === city) &&
     (!cond || (a.condition || "Used") === cond) &&
     Number(a.price) >= min && Number(a.price) <= max &&
-    (!q || (a.title + " " + a.description + " " + a.category + " " + a.city).toLowerCase().includes(q))
+    (!q || (a.title + " " + a.description + " " + a.category + " " + a.city + " " + (a.area||"")).toLowerCase().includes(q)) &&
+    (!activeSub || (a.title + " " + a.description + " " + JSON.stringify(a.specs||{})).toLowerCase().includes(activeSub.toLowerCase())) &&
+    (!areaQ || (a.area||"").toLowerCase().includes(areaQ))
   );
   if(activeTab === "fav") ads = ads.filter(a => favorites.includes(a.id));
   if(activeTab === "mine") ads = currentUser ? ads.filter(a => a.sellerUid === currentUser.uid) : [];
+  if(sort === "new") ads.sort((a,b)=>((b.bumpedAt?.seconds||b.createdAt?.seconds||0)-(a.bumpedAt?.seconds||a.createdAt?.seconds||0)));
   if(sort === "low") ads.sort((a,b)=>a.price-b.price);
   if(sort === "high") ads.sort((a,b)=>b.price-a.price);
   ads.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
 
   $("resultsCount").textContent = ads.length + (ads.length===1 ? " ad found" : " ads found");
   $("searchSuggestions").innerHTML = [...new Set([...CATEGORIES, ...allAds.map(a=>a.title)])].slice(0,40).map(t=>`<option value="${esc(t)}">`).join("");
-  renderRecent();
+  renderRecent(); renderSubChips(); renderSaved();
   renderCatSections();
   $("emptyState").style.display = ads.length ? "none" : "block";
   if(!ads.length && activeTab === "mine" && !currentUser){
@@ -571,15 +645,16 @@ function renderAds(){
         <button class="fav" onclick="toggleFav('${a.id}')">${fav ? "♥" : "♡"}</button>
       </div>
       <div class="card-body">
-        <div class="price">${fmtPrice(a.price)}${a.negotiable==="fixed" ? '<span class="neg-tag">Fixed</span>' : '<span class="neg-tag">Negotiable</span>'}</div>
+        <div class="price">${fmtPrice(a.price)}${priceShort(a.price)?` <span class="price-short">(${priceShort(a.price)})</span>`:""}${a.negotiable==="fixed" ? '<span class="neg-tag">Fixed</span>' : '<span class="neg-tag">Negotiable</span>'}</div>
         <h3>${esc(a.title)}</h3>
-        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}${timeAgo(a.createdAt) ? " · 🕐 " + timeAgo(a.createdAt) : ""}</div>${specText(a) ? `<div class="specs">${specText(a)}</div>` : ""}
+        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}${verifiedBadge(a)}${a.area?" · 🏘️ "+esc(a.area):""} · 👁️ ${adViews(a)} views${timeAgo(a.createdAt) ? " · 🕐 " + timeAgo(a.createdAt) : ""}</div>${specText(a) ? `<div class="specs">${specText(a)}</div>` : ""}
         <div class="card-btns">
           <button class="small-btn primary" onclick="openDetail('${a.id}')">View Ad</button>
           <button class="small-btn" onclick="shareAd('${a.id}')">🔗 Share</button>
           ${mine ? `<button class="small-btn" onclick="openEdit('${a.id}')">Edit</button>
                     <button class="small-btn" onclick="toggleSold('${a.id}')">${a.status === "sold" ? "Mark Active" : "Mark Sold"}</button>
                     <button class="small-btn danger" onclick="deleteAd('${a.id}')">Delete</button>
+                    <button class="small-btn" onclick="bumpAd('${a.id}')">⬆️ Bump / Renew</button>
                     ${a.featured ? "" : `<button class="small-btn" style="background:var(--gold);font-weight:900" onclick="requestFeatured('${a.id}')">⭐ Feature — Rs 299</button>`}`
                  : `<button class="small-btn" onclick="startChat('${a.id}')">💬 Chat</button>`}
         </div>
@@ -593,6 +668,10 @@ async function requestFeatured(id){
     await db.collection("featuredRequests").add({adId:id,adTitle:a.title,sellerUid:currentUser.uid,sellerName:a.sellerName||"",amount:299,days:7,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     toast("Featured request sent! Send Rs 299 to Easypaisa 03129457434 (Faizan Hashmi). After payment confirmation your ad will be featured for 7 days.");
   }catch(e){ console.error(e); toast("Request could not be sent. Please try again."); }
+}
+async function bumpAd(id){
+  try{ await db.collection("ads").doc(id).update({bumpedAt:firebase.firestore.FieldValue.serverTimestamp()}); toast("⬆️ Ad upar aa gaya aur 30 din ke liye renew ho gaya!"); }
+  catch(e){ toast("Bump nahi ho saka, dobara try karein."); }
 }
 function toggleFav(id){
   favorites = favorites.includes(id) ? favorites.filter(f=>f!==id) : [...favorites, id];
@@ -625,7 +704,7 @@ function openSell(){
   editingAdId = null; photoData = "";
   $("sellTitle").textContent = "Post a Free Ad";
   $("adSubmit").textContent = "Publish Ad";
-  ["adTitle","adPrice","adWhatsapp","adDesc"].forEach(id=>$(id).value="");
+  ["adTitle","adPrice","adWhatsapp","adDesc","adArea"].forEach(id=>$(id).value="");
   $("adNegotiable").value="negotiable"; $("adDelivery").value="pickup"; updateSpecFields();
   $("adPhoto").value = ""; $("photoPreview").innerHTML = "";
   $("sellError").style.display = "none";
@@ -645,6 +724,7 @@ function openEdit(id){
   $("adDelivery").value = a.delivery || "pickup";
   updateSpecFields(a.specs || {});
   $("adWhatsapp").value = a.whatsapp || "";
+  $("adArea").value = a.area || "";
   $("adDesc").value = a.description || "";
   $("photoPreview").innerHTML = photoData ? `<img src="${photoData}" style="width:120px;border-radius:12px">` : "";
   $("sellError").style.display = "none";
@@ -682,6 +762,7 @@ $("adSubmit").onclick = async () => {
     delivery: $("adDelivery").value,
     specs: collectSpecs(),
     whatsapp: $("adWhatsapp").value.trim(),
+    area: $("adArea").value.trim(),
     description: $("adDesc").value.trim(),
     photo: photoData || "",
     sellerUid: currentUser.uid,
@@ -693,7 +774,7 @@ $("adSubmit").onclick = async () => {
       await db.collection("ads").doc(editingAdId).update(data);
       toast("Ad updated successfully!");
     } else {
-      data.status = "active";
+      data.status = "active"; data.views = 0;
       data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
       await db.collection("ads").add(data);
       toast("Your ad is live for all of Pakistan! 🎉");
@@ -723,6 +804,8 @@ function openDetail(id){
     let ids = JSON.parse(localStorage.getItem("pm_recent") || "[]").filter(x=>x!==id);
     ids.unshift(id); localStorage.setItem("pm_recent", JSON.stringify(ids.slice(0,12)));
   }catch(e){}
+  try{ const v=JSON.parse(localStorage.getItem("pm_views")||"{}"); v[id]=(v[id]||0)+1; localStorage.setItem("pm_views",JSON.stringify(v)); }catch(e){}
+  db.collection("ads").doc(id).update({views:firebase.firestore.FieldValue.increment(1)}).catch(()=>{});
   const related = allAds.filter(x=>x.id!==id && x.category===a.category && x.status!=="sold").slice(0,4);
   const deliveryText = a.delivery==="delivery" ? "🚚 Delivery Available" : (a.delivery==="both" ? "🚚 Pickup + Delivery" : "📦 Pickup Only");
   const mine = currentUser && a.sellerUid === currentUser.uid;
@@ -730,14 +813,21 @@ function openDetail(id){
   $("detailContent").innerHTML = `
     <button class="close-x" onclick="closeModal('detailModal')">✕</button>
     ${a.photo ? `<img class="detail-img" src="${a.photo}" alt="">` : `<div class="detail-img">${CAT_ICONS[a.category] || "📦"}</div>`}
-    <div class="price" style="font-size:26px">${fmtPrice(a.price)} ${a.status==="sold" ? '<span class="sold-tag" style="position:static">SOLD</span>' : ""}</div>
+    <div class="price" style="font-size:26px">${fmtPrice(a.price)}${priceShort(a.price)?` <span class="price-short">(${priceShort(a.price)})</span>`:""} ${a.status==="sold" ? '<span class="sold-tag" style="position:static">SOLD</span>' : ""}</div>
     <h2 style="margin:6px 0">${esc(a.title)}</h2>
-    <p class="sub">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")} · ${a.negotiable==="fixed" ? "Fixed Price" : "Negotiable"}<br>${deliveryText}${timeAgo(a.createdAt) ? " · 🕐 Posted " + timeAgo(a.createdAt) : ""}<br>Seller: <strong>${esc(a.sellerName || "Seller")}</strong></p>
+    <p class="sub">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")} · ${a.negotiable==="fixed" ? "Fixed Price" : "Negotiable"}<br>${deliveryText}${timeAgo(a.createdAt) ? " · 🕐 Posted " + timeAgo(a.createdAt) : ""}<br>Seller: <strong>${esc(a.sellerName || "Seller")}</strong>${verifiedBadge(a)} · 👁️ ${adViews(a)} views${a.area?" · 🏘️ "+esc(a.area):""}<br>${expiryInfo(a)}</p>
     ${a.specs && Object.keys(a.specs).length ? `<div class="spec-grid">${Object.entries(a.specs).filter(([k,v])=>v).map(([k,v])=>`<div><b>${esc(v)}</b>${esc(k)}</div>`).join("")}</div>` : ""}
     <p style="line-height:1.6;margin-bottom:16px">${esc(a.description || "No description provided.")}</p>
     ${mine ? `<button class="btn-full" onclick="closeModal('detailModal');openEdit('${a.id}')">Edit My Ad</button>`
            : `<button class="btn-full" onclick="closeModal('detailModal');startChat('${a.id}')">💬 Chat with Seller</button>
-              ${wa ? `<a href="https://wa.me/${wa.startsWith("92") ? wa : "92" + wa.replace(/^0/,"")}" target="_blank" style="display:block;text-align:center;margin-top:12px;background:#25D366;color:#fff;border-radius:999px;padding:14px;font-weight:900;text-decoration:none">📱 WhatsApp Seller</a>` : ""}`}
+              ${wa ? `<a href="tel:+${wa.startsWith("92") ? wa : "92" + wa.replace(/^0/,"")}" style="display:block;text-align:center;margin-top:12px;background:var(--dark);color:#fff;border-radius:999px;padding:14px;font-weight:900;text-decoration:none">📞 Call Seller</a><a href="https://wa.me/${wa.startsWith("92") ? wa : "92" + wa.replace(/^0/,"")}" target="_blank" style="display:block;text-align:center;margin-top:12px;background:#25D366;color:#fff;border-radius:999px;padding:14px;font-weight:900;text-decoration:none">📱 WhatsApp Seller</a>` : ""}`}
+    ${["Cars","Bikes","Mobiles"].includes(a.category) ? `<div class="emi-box"><strong>🧮 Monthly Installment (EMI) Calculator</strong>
+      <div class="form-row"><div class="field"><label>Down Payment %</label><input id="emiDown" type="number" value="30"></div>
+      <div class="field"><label>Months</label><select id="emiMonths"><option>12</option><option selected>24</option><option>36</option><option>48</option><option>60</option></select></div></div>
+      <div class="form-row"><div class="field"><label>Markup % / year</label><input id="emiRate" type="number" value="18"></div>
+      <div class="field"><label>&nbsp;</label><button class="small-btn primary" style="width:100%" onclick="calcEmi(${Number(a.price)||0})">Calculate</button></div></div>
+      <p id="emiResult" style="font-weight:800;color:var(--green)"></p>
+      <p class="sub">Ye sirf andaza hai, asal installment bank/company se confirm karein.</p></div>` : ""}
     <div class="quick-row" style="margin-top:14px">
       <button class="small-btn" onclick="shareAd('${a.id}')">🔗 Share Ad</button>
       <button class="small-btn" onclick="copyAdLink('${a.id}')">📋 Copy Link</button>
@@ -746,6 +836,15 @@ function openDetail(id){
     ${related.length ? `<div class="related"><h3>Related Ads</h3>${related.map(r=>`<button class="related-item" onclick="openDetail('${r.id}')"><span>${CAT_ICONS[r.category]||"📦"} ${esc(r.title)}</span><span>${fmtPrice(r.price)}</span></button>`).join("")}</div>` : ""}
     <p class="sub" style="margin-top:14px">🛡️ Safety: Meet in a public place, check the item before paying, never pay in advance to strangers.</p>`;
   openModal("detailModal");
+}
+
+function calcEmi(price){
+  const down=Math.min(90,Math.max(0,Number($("emiDown").value)||0));
+  const months=Number($("emiMonths").value)||24;
+  const rate=(Number($("emiRate").value)||0)/100/12;
+  const loan=price*(1-down/100);
+  const monthly=rate>0 ? loan*rate/(1-Math.pow(1+rate,-months)) : loan/months;
+  $("emiResult").textContent="Down payment: "+fmtPrice(Math.round(price*down/100))+" · Monthly installment takreeban: "+fmtPrice(Math.round(monthly))+" x "+months+" months";
 }
 
 /* ---------- Chat ---------- */
