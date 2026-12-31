@@ -61,6 +61,18 @@ main{max-width:1200px;margin:auto;padding:24px 16px 60px}
 .card-img img{width:100%;height:100%;object-fit:cover}
 .sold-tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900}
 .feat-tag{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,var(--gold),#ffb703);color:#231a00;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.info-box{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px 24px}
+.info-box h2{font-size:clamp(22px,4vw,32px);margin-bottom:14px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.info-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.55}
+.info-card b{display:block;margin-bottom:6px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--muted);line-height:1.6;margin-top:8px}
+.neg-tag{display:inline-block;background:#e8f7ee;color:var(--green);border:1px solid #bfe6cd;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;margin-left:6px;vertical-align:middle}
+.results-count{color:var(--muted);font-weight:700;margin-bottom:12px}
+.related{margin-top:20px}.related h3{margin-bottom:10px}
+.related-item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-weight:700}
 .featured-box{margin-top:40px;background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid var(--gold);border-radius:26px;padding:32px 24px;text-align:center}
 .featured-box h2{font-size:clamp(24px,4vw,36px);margin:8px 0}.featured-box .price-big{font-size:34px;font-weight:900;color:var(--green)}
 .fav{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.92);width:36px;height:36px;border-radius:50%;font-size:17px}
@@ -121,7 +133,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
 <header>
   <div class="nav">
     <div class="logo"><div class="logo-mark">PM</div><div>Pakistan <span>Marketplace</span></div></div>
-    <div class="nav-search"><input id="searchInput" placeholder="Search mobiles, cars, bikes..."><button id="searchBtn">Search</button></div>
+    <div class="nav-search"><input id="searchInput" list="searchSuggestions" placeholder="Search mobiles, cars, bikes..."><datalist id="searchSuggestions"></datalist><button id="searchBtn">Search</button></div>
     <button class="nav-btn" id="chatsBtn" style="display:none">💬 Chats</button>
     <span id="authArea"></span>
     <button class="sell-btn" id="sellBtn">+ Sell</button>
@@ -145,8 +157,12 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
     <select id="cityFilter"><option value="">All Cities</option></select>
     <input id="minPrice" type="number" placeholder="Min price (Rs)">
     <input id="maxPrice" type="number" placeholder="Max price (Rs)">
+    <select id="conditionFilter"><option value="">Any Condition</option><option>New</option><option>Like New</option><option>Used</option></select>
     <select id="sortFilter"><option value="new">Newest first</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+    <button class="nav-btn" onclick="clearFilters()">Clear Filters</button>
   </div>
+  <div class="results-count" id="resultsCount"></div>
+  <div id="recentWrap" style="display:none;margin-bottom:18px"><h3 style="margin-bottom:10px">👀 Recently Viewed</h3><div class="chips" id="recentChips"></div></div>
   <div class="tabs">
     <button class="tab active" data-tab="all">All Ads</button>
     <button class="tab" data-tab="fav">♥ Favorites</button>
@@ -154,6 +170,24 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   </div>
   <div id="adsGrid" class="grid"></div>
   <div id="emptyState" class="empty" style="display:none"><div class="big">🛍️</div><h3>No ads yet</h3><p>Be the first seller in Pakistan Marketplace. Post your ad for free.</p></div>
+  <section class="info-box">
+    <h2>🛡️ Safety Tips — Buy &amp; Sell Safely</h2>
+    <div class="info-grid">
+      <div class="info-card"><b>🤝 Meet in a public place</b>Meet the buyer or seller in a busy public place, preferably in daylight. Take a friend along for expensive items.</div>
+      <div class="info-card"><b>🔍 Check before you pay</b>Inspect the item carefully, test mobiles and electronics, and check documents for cars, bikes and property.</div>
+      <div class="info-card"><b>💸 Never pay in advance</b>Do not send advance payment or token money to strangers. Pay only when the item is in your hands.</div>
+      <div class="info-card"><b>🔐 Keep your details private</b>Never share your password, OTP code or bank details with anyone. Pakistan Marketplace will never ask for them.</div>
+    </div>
+  </section>
+  <section class="info-box faq">
+    <h2>❓ Help &amp; Frequently Asked Questions</h2>
+    <details><summary>How do I post an ad?</summary><p>Tap <strong>+ Sell</strong>, create a free account, add your title, price, city, category and photo, then tap Publish Ad. Your ad becomes visible to everyone in Pakistan.</p></details>
+    <details><summary>Is posting an ad free?</summary><p>Yes, posting a normal ad is completely free. If you want your ad at the top with a golden badge, you can make it a Featured Ad for Rs 299 for 7 days.</p></details>
+    <details><summary>How do I contact a seller?</summary><p>Open the ad and tap <strong>Chat with Seller</strong> to talk inside the website, make an offer, or use the WhatsApp button if the seller has shared a number.</p></details>
+    <details><summary>How do I make my ad Featured?</summary><p>On your own ad, tap <strong>⭐ Feature — Rs 299</strong> and send Rs 299 to Easypaisa 03129457434 (Faizan Hashmi). After payment confirmation, your ad stays at the top for 7 days.</p></details>
+    <details><summary>How do I edit or delete my ad?</summary><p>Sign in, go to <strong>My Ads</strong>, and use Edit, Mark Sold or Delete on your ad.</p></details>
+    <details><summary>Who owns Pakistan Marketplace?</summary><p>Pakistan Marketplace is founded and owned by <strong>Faizan Hashmi</strong>, made for the people of Pakistan.</p></details>
+  </section>
   <section class="featured-box">
     <div style="font-size:40px">⭐</div>
     <h2>Featured Ad — Sell Faster!</h2>
@@ -197,6 +231,10 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
   <div class="form-row">
     <div class="field"><label>Category *</label><select id="adCategory"></select></div>
     <div class="field"><label>Condition</label><select id="adCondition"><option>Used</option><option>New</option><option>Like New</option></select></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label>Price Type</label><select id="adNegotiable"><option value="negotiable">Negotiable</option><option value="fixed">Fixed Price</option></select></div>
+    <div class="field"><label>Delivery</label><select id="adDelivery"><option value="pickup">Pickup Only</option><option value="delivery">Delivery Available</option><option value="both">Pickup + Delivery</option></select></div>
   </div>
   <div class="field"><label>WhatsApp Number (optional)</label><input id="adWhatsapp" placeholder="e.g. 03001234567"></div>
   <div class="field"><label>Description</label><textarea id="adDesc" placeholder="Write details about your item..."></textarea></div>
@@ -281,7 +319,7 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   t.classList.add("active"); activeTab = t.dataset.tab; renderAds();
 });
-["searchInput","cityFilter","minPrice","maxPrice","sortFilter"].forEach(id=>$(id).addEventListener("input",renderAds));
+["searchInput","cityFilter","minPrice","maxPrice","sortFilter","conditionFilter"].forEach(id=>$(id).addEventListener("input",renderAds));
 $("searchBtn").onclick = renderAds;
 $("searchInput").addEventListener("keydown",e=>{ if(e.key==="Enter") renderAds(); });
 
@@ -351,15 +389,65 @@ db.collection("ads").orderBy("createdAt","desc").onSnapshot(snap => {
   renderAds();
 }, err => { console.error(err); toast("Could not load ads. Check internet."); });
 
+function timeAgo(ts){
+  if(!ts) return "";
+  const t = ts.toDate ? ts.toDate().getTime() : new Date(ts).getTime();
+  if(!t) return "";
+  const m = Math.floor((Date.now()-t)/60000);
+  if(m < 1) return "Just now";
+  if(m < 60) return m + " min ago";
+  const h = Math.floor(m/60);
+  if(h < 24) return h + (h===1 ? " hour ago" : " hours ago");
+  const d = Math.floor(h/24);
+  if(d < 30) return d + (d===1 ? " day ago" : " days ago");
+  return new Date(t).toLocaleDateString("en-GB");
+}
+function clearFilters(){
+  ["searchInput","minPrice","maxPrice"].forEach(id=>$(id).value="");
+  $("cityFilter").value=""; $("conditionFilter").value=""; $("sortFilter").value="new";
+  activeCat=""; document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.toggle("active", !c.dataset.cat));
+  renderAds();
+}
+function adLink(id){ return location.origin + location.pathname + "#ad-" + id; }
+async function shareAd(id){
+  const a = allAds.find(x=>x.id===id); if(!a) return;
+  const text = a.title + " — " + fmtPrice(a.price) + " (" + a.city + ") on Pakistan Marketplace";
+  const url = adLink(id);
+  if(navigator.share){ try{ await navigator.share({title:a.title, text, url}); return; }catch(e){} }
+  window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
+}
+async function copyAdLink(id){
+  try{ await navigator.clipboard.writeText(adLink(id)); toast("Ad link copied!"); }
+  catch(e){ prompt("Copy this ad link:", adLink(id)); }
+}
+async function reportAd(id){
+  const a = allAds.find(x=>x.id===id); if(!a) return;
+  if(!currentUser){ toast("Please sign in first to report an ad."); openAuth("signin"); return; }
+  const reason = prompt("Why are you reporting this ad? (fake, scam, wrong price, other)");
+  if(!reason) return;
+  try{
+    await db.collection("reports").add({adId:id, adTitle:a.title, sellerUid:a.sellerUid, reporterUid:currentUser.uid, reason:reason.trim(), createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    toast("Report sent. Shukriya, we will check this ad.");
+  }catch(e){ toast("Report could not be sent right now. Please stay safe and do not pay in advance."); }
+}
+function renderRecent(){
+  let ids = [];
+  try{ ids = JSON.parse(localStorage.getItem("pm_recent") || "[]"); }catch(e){}
+  const items = ids.map(id=>allAds.find(a=>a.id===id)).filter(Boolean).slice(0,8);
+  $("recentWrap").style.display = items.length ? "block" : "none";
+  $("recentChips").innerHTML = items.map(a=>`<button class="chip" onclick="openDetail('${a.id}')">${CAT_ICONS[a.category]||"📦"} ${esc(a.title.slice(0,28))} · ${fmtPrice(a.price)}</button>`).join("");
+}
 function renderAds(){
   const q = $("searchInput").value.trim().toLowerCase();
   const city = $("cityFilter").value;
   const min = Number($("minPrice").value) || 0;
   const max = Number($("maxPrice").value) || Infinity;
   const sort = $("sortFilter").value;
+  const cond = $("conditionFilter").value;
   let ads = allAds.filter(a =>
     (!activeCat || a.category === activeCat) &&
     (!city || a.city === city) &&
+    (!cond || (a.condition || "Used") === cond) &&
     Number(a.price) >= min && Number(a.price) <= max &&
     (!q || (a.title + " " + a.description + " " + a.category + " " + a.city).toLowerCase().includes(q))
   );
@@ -369,6 +457,9 @@ function renderAds(){
   if(sort === "high") ads.sort((a,b)=>b.price-a.price);
   ads.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
 
+  $("resultsCount").textContent = ads.length + (ads.length===1 ? " ad found" : " ads found");
+  $("searchSuggestions").innerHTML = [...new Set([...CATEGORIES, ...allAds.map(a=>a.title)])].slice(0,40).map(t=>`<option value="${esc(t)}">`).join("");
+  renderRecent();
   $("emptyState").style.display = ads.length ? "none" : "block";
   if(!ads.length && activeTab === "mine" && !currentUser){
     $("emptyState").innerHTML = `<div class="big">🔐</div><h3>Sign in to see your ads</h3><p>Create a free account to post and manage your ads.</p>`;
@@ -384,11 +475,12 @@ function renderAds(){
         <button class="fav" onclick="toggleFav('${a.id}')">${fav ? "♥" : "♡"}</button>
       </div>
       <div class="card-body">
-        <div class="price">${fmtPrice(a.price)}</div>
+        <div class="price">${fmtPrice(a.price)}${a.negotiable==="fixed" ? '<span class="neg-tag">Fixed</span>' : '<span class="neg-tag">Negotiable</span>'}</div>
         <h3>${esc(a.title)}</h3>
-        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}</div>
+        <div class="meta">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: ${esc(a.sellerName || "Seller")}${timeAgo(a.createdAt) ? " · 🕐 " + timeAgo(a.createdAt) : ""}</div>
         <div class="card-btns">
           <button class="small-btn primary" onclick="openDetail('${a.id}')">View Ad</button>
+          <button class="small-btn" onclick="shareAd('${a.id}')">🔗 Share</button>
           ${mine ? `<button class="small-btn" onclick="openEdit('${a.id}')">Edit</button>
                     <button class="small-btn" onclick="toggleSold('${a.id}')">${a.status === "sold" ? "Mark Active" : "Mark Sold"}</button>
                     <button class="small-btn danger" onclick="deleteAd('${a.id}')">Delete</button>
@@ -419,6 +511,7 @@ function openSell(){
   $("sellTitle").textContent = "Post a Free Ad";
   $("adSubmit").textContent = "Publish Ad";
   ["adTitle","adPrice","adWhatsapp","adDesc"].forEach(id=>$(id).value="");
+  $("adNegotiable").value="negotiable"; $("adDelivery").value="pickup";
   $("adPhoto").value = ""; $("photoPreview").innerHTML = "";
   $("sellError").style.display = "none";
   openModal("sellModal");
@@ -433,6 +526,8 @@ function openEdit(id){
   $("adTitle").value = a.title; $("adPrice").value = a.price;
   $("adCity").value = a.city; $("adCategory").value = a.category;
   $("adCondition").value = a.condition || "Used";
+  $("adNegotiable").value = a.negotiable || "negotiable";
+  $("adDelivery").value = a.delivery || "pickup";
   $("adWhatsapp").value = a.whatsapp || "";
   $("adDesc").value = a.description || "";
   $("photoPreview").innerHTML = photoData ? `<img src="${photoData}" style="width:120px;border-radius:12px">` : "";
@@ -467,6 +562,8 @@ $("adSubmit").onclick = async () => {
     city: $("adCity").value,
     category: $("adCategory").value,
     condition: $("adCondition").value,
+    negotiable: $("adNegotiable").value,
+    delivery: $("adDelivery").value,
     whatsapp: $("adWhatsapp").value.trim(),
     description: $("adDesc").value.trim(),
     photo: photoData || "",
@@ -505,6 +602,12 @@ async function deleteAd(id){
 /* ---------- Ad Detail ---------- */
 function openDetail(id){
   const a = allAds.find(x=>x.id===id); if(!a) return;
+  try{
+    let ids = JSON.parse(localStorage.getItem("pm_recent") || "[]").filter(x=>x!==id);
+    ids.unshift(id); localStorage.setItem("pm_recent", JSON.stringify(ids.slice(0,12)));
+  }catch(e){}
+  const related = allAds.filter(x=>x.id!==id && x.category===a.category && x.status!=="sold").slice(0,4);
+  const deliveryText = a.delivery==="delivery" ? "🚚 Delivery Available" : (a.delivery==="both" ? "🚚 Pickup + Delivery" : "📦 Pickup Only");
   const mine = currentUser && a.sellerUid === currentUser.uid;
   const wa = (a.whatsapp || "").replace(/\D/g,"");
   $("detailContent").innerHTML = `
@@ -512,11 +615,17 @@ function openDetail(id){
     ${a.photo ? `<img class="detail-img" src="${a.photo}" alt="">` : `<div class="detail-img">${CAT_ICONS[a.category] || "📦"}</div>`}
     <div class="price" style="font-size:26px">${fmtPrice(a.price)} ${a.status==="sold" ? '<span class="sold-tag" style="position:static">SOLD</span>' : ""}</div>
     <h2 style="margin:6px 0">${esc(a.title)}</h2>
-    <p class="sub">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")}<br>Seller: <strong>${esc(a.sellerName || "Seller")}</strong></p>
+    <p class="sub">📍 ${esc(a.city)} · ${esc(a.category)} · ${esc(a.condition || "Used")} · ${a.negotiable==="fixed" ? "Fixed Price" : "Negotiable"}<br>${deliveryText}${timeAgo(a.createdAt) ? " · 🕐 Posted " + timeAgo(a.createdAt) : ""}<br>Seller: <strong>${esc(a.sellerName || "Seller")}</strong></p>
     <p style="line-height:1.6;margin-bottom:16px">${esc(a.description || "No description provided.")}</p>
     ${mine ? `<button class="btn-full" onclick="closeModal('detailModal');openEdit('${a.id}')">Edit My Ad</button>`
            : `<button class="btn-full" onclick="closeModal('detailModal');startChat('${a.id}')">💬 Chat with Seller</button>
               ${wa ? `<a href="https://wa.me/${wa.startsWith("92") ? wa : "92" + wa.replace(/^0/,"")}" target="_blank" style="display:block;text-align:center;margin-top:12px;background:#25D366;color:#fff;border-radius:999px;padding:14px;font-weight:900;text-decoration:none">📱 WhatsApp Seller</a>` : ""}`}
+    <div class="quick-row" style="margin-top:14px">
+      <button class="small-btn" onclick="shareAd('${a.id}')">🔗 Share Ad</button>
+      <button class="small-btn" onclick="copyAdLink('${a.id}')">📋 Copy Link</button>
+      ${mine ? "" : `<button class="small-btn danger" onclick="reportAd('${a.id}')">🚩 Report Ad</button>`}
+    </div>
+    ${related.length ? `<div class="related"><h3>Related Ads</h3>${related.map(r=>`<button class="related-item" onclick="openDetail('${r.id}')"><span>${CAT_ICONS[r.category]||"📦"} ${esc(r.title)}</span><span>${fmtPrice(r.price)}</span></button>`).join("")}</div>` : ""}
     <p class="sub" style="margin-top:14px">🛡️ Safety: Meet in a public place, check the item before paying, never pay in advance to strangers.</p>`;
   openModal("detailModal");
 }
